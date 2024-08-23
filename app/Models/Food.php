@@ -9,9 +9,11 @@ class Food extends Model
 {
     use HasFactory;
     protected $table = 'foods';
+    protected $fillable = ['name', 'code', 'category_id', 'price', 'tags'];
 
     public function category()
     {
         return $this->belongsTo(Category::class);
     }
+
 }
