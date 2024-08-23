@@ -8,4 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class Waiter extends Model
 {
     use HasFactory;
+
+    public function order()
+    {
+        return $this->hasMany(Order::class);
+    }
 }
