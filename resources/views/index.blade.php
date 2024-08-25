@@ -126,9 +126,9 @@
                 </div>
             </main>
             <br>
-            <footer class="py-16 text-center text-sm text-black" style="display: flex; color: white">
+            {{-- <footer class="py-16 text-center text-sm text-black" style="display: flex; color: white">
                 @ developed by <a href="tel:+251905971074">Birhanu Worku! </a>
-            </footer>
+            </footer> --}}
         </div>
     </div>
 </div>

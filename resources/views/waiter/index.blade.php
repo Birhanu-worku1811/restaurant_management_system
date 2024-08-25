@@ -43,48 +43,48 @@
             display: flex;
             justify-content: space-between;
             width: 100%;
-            height: 70%;
-            padding: 10px;
+            height: 60%;
+            padding: 5px;
             box-sizing: border-box;
         }
 
         .container {
             background-color: white;
-            padding: 20px;
+            padding: 5px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             width: 48%;
             display: flex;
             flex-direction: column;
-            box-sizing: border-box;
+            /* box-sizing: border-box; */
         }
 
         .container h1 {
             text-align: center;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
         }
 
         .filters {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 20px;
+            margin-bottom: 5px;
             flex-wrap: wrap;
         }
 
         .filters button, .filters input {
             background-color: #ccc;
             border: none;
-            padding: 10px;
+            padding: 5px;
             border-radius: 5px;
             cursor: pointer;
-            margin-bottom: 10px;
+            margin-bottom: 5px;
         }
 
         .filters input {
             width: 100%;
             max-width: 300px; /* Increase this value to make the input field wider */
-            padding: 15px; /* Increase padding for a larger input box */
-            font-size: 16px; /* Increase font size for better readability */
-            border-radius: 10px; /* Optional: Adjust border-radius for a more rounded look */
+            padding: 5px; /* Increase padding for a larger input box */
+            font-size: 14px; /* Increase font size for better readability */
+            border-radius: 5px; /* Optional: Adjust border-radius for a more rounded look */
         }
 
         /* Styles for Tag Filters */
@@ -92,11 +92,11 @@
             cursor: pointer;
             color: white;
             background-color: #4CAF50;
-            padding: 5px 10px;
-            border-radius: 10px;
+            padding: 5px 5px;
+            border-radius: 5px;
             margin-right: 5px;
             margin-bottom: 5px;
-            font-size: 25px;
+            font-size: 12px;
             font-weight: bold; /* Make the text bolder */
             text-align: center;
             display: inline-block;
@@ -111,18 +111,18 @@
         .waiter-list {
             display: flex;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 5px;
+            margin-bottom: 5px;
         }
 
         .waiter-list button {
             background-color: #2196F3; /* Different color for waiters */
             color: white;
             border: none;
-            padding: 10px 20px;
+            padding: 5px 5px;
             border-radius: 5px;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 12px;
         }
 
         .waiter-list button.selected {
@@ -133,27 +133,27 @@
         .items-container {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 5px;
             flex-grow: 1;
             overflow-y: auto;
-            justify-content: space-around;
+            /* justify-content: space-around; */
             align-items: baseline;
         }
 
         .item {
             background-color: #e0e0e0;
-            padding: 10px;
-            border-radius: 10px;
+            padding: 5px;
+            /* border-radius: 5px; */
             text-align: center;
             flex-grow: 1;
-            flex-basis: calc(25% - 10px); /* Adjusted to make the cards narrower */
-            box-sizing: border-box;
-            max-width: 200px; /* Reduced the max-width to fit text better */
+            /* flex-basis: calc(25% - 15px); Adjusted to make the cards narrower */
+            /* box-sizing: border-box; */
+            max-width: 180px; /* Reduced the max-width to fit text better */
         }
 
         .item h3 {
             margin: 0;
-            font-size: 25px;
+            font-size: 14px;
             margin-bottom: 10px;
             font-weight: bold; /* Made the food name bolder */
         }
@@ -171,16 +171,16 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-top: 10px;
+            margin-top: 5px;
         }
 
         .quantity input {
-            width: 60px;
+            width: 40px;
             text-align: center;
             border: 1px solid #ccc;
             border-radius: 5px;
             margin: 0 10px;
-            font-size: 18px;
+            font-size: 12px;
             padding: 5px;
         }
 
@@ -190,27 +190,27 @@
             padding: 10px 15px;
             border-radius: 5px;
             cursor: pointer;
-            font-size: 18px;
+            font-size: 12px;
         }
 
         .add-order {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 5px;
         }
 
         .add-order button {
             background-color: #555;
             color: white;
             border: none;
-            padding: 10px 20px;
+            padding: 5px 5px;
             border-radius: 5px;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 12px;
         }
 
         .recent-orders {
             background-color: white;
-            padding: 20px;
+            padding: 5px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             width: 100%;
             /*max-width: 1200px;*/
@@ -233,7 +233,7 @@
 
         .table-container h3 {
             text-align: center;
-            margin: 10px 0;
+            margin: 5px 0;
         }
 
         .table-container table {
@@ -246,7 +246,7 @@
         }
 
         .table-container th, .table-container td {
-            padding: 10px;
+            padding: 5px;
             text-align: left;
         }
     </style>
@@ -257,7 +257,7 @@
 <div class="wrapper">
     <!-- Food Container -->
     <div class="container">
-        <h1>Foods</h1>
+        <h5>Foods</h5>
         <br>
         <div class="filters">
             <!-- "All" Button -->
@@ -277,7 +277,7 @@
             @foreach($foods as $food)
                 @if($food->category->name == 'food')
                     <div class="item" data-food-id="{{ $food->id }}" data-tags="{{ $food->tags }}" data-name="{{ $food->name }}" data-code="{{ $food->code }}">
-                        <h3>{{ $food->name }}</h3>
+                        <p>{{ $food->name }}</p>
                         <p>Price: {{ $food->price }}</p>
                         <p>Code: {{$food->code}}</p>
                         <div class="quantity">
@@ -301,7 +301,7 @@
 
     <!-- Drinks Container -->
     <div class="container">
-        <h1>Drinks</h1>
+        <h5>Drinks</h5>
         <br>
         <div class="filters">
             <!-- "All" Button -->
@@ -347,7 +347,7 @@
 <div class="recent-orders">
     <div class="orders-tables">
         <div class="table-container">
-            <h3>Recent Orders</h3>
+            <h5>Recent Orders</h5>
             <table>
                 <thead>
                 <tr>
@@ -388,7 +388,7 @@
         </div>
 
         <div class="table-container">
-            <h3>Completed Orders</h3>
+            <h5>Completed Orders</h5>
             <table>
                 <thead>
                 <tr>
@@ -424,7 +424,7 @@
         </div>
 
         <div class="table-container">
-            <h3>Cancelled Orders</h3>
+            <h5>Cancelled Orders</h5>
             <table>
                 <thead>
                 <tr>
