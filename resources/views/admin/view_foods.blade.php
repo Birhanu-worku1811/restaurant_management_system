@@ -214,7 +214,11 @@
                             <td>{{ $food->code }}</td>
                             <td>{{ $food->category->name }}</td>
                             <td>{{ $food->price }}</td>
-                            <td>{{ $food->tags }}</td>
+                            <td>
+                                @foreach($food->tags as $tag)
+                                    <span>{{ $tag->name }}</span>
+                                @endforeach
+                            </td>
                             <td class="action-buttons">
                                 <a href="{{ route('edit-food', $food->id) }}" class="btn btn-edit">Edit</a>
                                 <button type="button" class="btn btn-delete" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-food-id="{{ $food->id }}">DELETE</button>
@@ -251,7 +255,11 @@
                             <td>{{ $food->code }}</td>
                             <td>{{ $food->category->name }}</td>
                             <td>{{ $food->price }}</td>
-                            <td>{{ $food->tags }}</td>
+                            <td>
+                                @foreach($food->tags as $tag)
+                                    <span>{{ $tag->name }}</span>
+                                @endforeach
+                            </td>
                             <td class="action-buttons">
                                 <a href="{{ route('edit-food', $food->id) }}" class="btn btn-edit">Edit</a>
                                 <button type="button" class="btn btn-delete" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-food-id="{{ $food->id }}">DELETE</button>
@@ -300,7 +308,6 @@
         });
     });
 </script>
-
 
 </body>
 </html>

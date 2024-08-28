@@ -19,21 +19,28 @@ class WaiterController extends Controller
         return view('admin.view_waiters', compact('waiters'));
     }
 
-    public function waiterPage()
+    public  function waiter_selector()
     {
-        $foods = Food::all();
         $waiters = DB::table('employees')
             ->where('role', 'waiter')
             ->get();
-        $recentOrders = Order::orderBy('created_at', 'desc')->where('status', 'pending')->take(10)->get();
-        $completedOrders = Order::orderBY('created_at', 'desc')->where('status', 'completed')->take(10)->get();
-        $cancelledOrders = Order::orderBy('created_at', 'desc')->where('status', 'cancelled')->take(10)->get();
-        return view('waiter.index', [
+
+        return view('waiter.index', compact('waiters'));
+    }
+
+    public function waiterPage($id)
+    {
+        $foods = Food::all();
+        $waiter = DB::table('employees')
+            ->where('id', $id)
+            ->first();
+        $recentOrders = Order::orderBy('created_at', 'desc')
+            ->where('waiter_id', $id)
+            ->take(10)->get();
+        return view('waiter.waiter_page', [
             'foods' => $foods,
-            'waiters' => $waiters,
+            'waiter' => $waiter,
             'recentOrders' => $recentOrders,
-            'completedOrders' => $completedOrders,
-            'cancelledOrders' => $cancelledOrders,
         ]);
     }
 

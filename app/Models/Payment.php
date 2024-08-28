@@ -9,5 +9,5 @@ class Payment extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['waiter_id', 'cash', 'bank', 'unpaid', 'date', 'returned'];
+    protected $fillable = ['waiter_id', 'cash', 'bank', 'unpaid', 'date', 'returned', 'outcome'];
 }

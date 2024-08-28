@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Food;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 
 class FoodController extends Controller
@@ -13,7 +14,7 @@ class FoodController extends Controller
      */
     public function index()
     {
-        $foods = Food::all();
+        $foods = Food::with('tags', 'category')->get();
         return view('admin.view_foods', compact('foods'));
     }
 
@@ -23,7 +24,8 @@ class FoodController extends Controller
     public function create()
     {
         $categories = Category::all();
-        return view('admin.add_food', compact('categories'));
+        $tags = Tag::all(); // Fetch all tags
+        return view('admin.add_food', compact('categories', 'tags'));
     }
 
     /**
@@ -32,21 +34,24 @@ class FoodController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'code'=>'unique:foods',
+            'code' => 'unique:foods',
         ]);
+
         $name = $request->name;
         $code = $request->code;
         $price = $request->price;
         $category_id = $request->category;
         $tags = $request->tags;
 
-        Food::create([
+        $food = Food::create([
             'name' => $name,
             'code' => $code,
             'price' => $price,
             'category_id' => $category_id,
-            'tags'=> $tags,
         ]);
+
+        $food->tags()->sync($tags); // Attach tags to the food item
+
         return redirect()->route('view-foods');
     }
 
@@ -63,8 +68,10 @@ class FoodController extends Controller
      */
     public function edit($id)
     {
-        $food = Food::find($id);
-        return view('admin.edit_food', compact('food'));
+        $food = Food::with('tags')->find($id);
+        $categories = Category::all();
+        $tags = Tag::all(); // Fetch all tags
+        return view('admin.edit_food', compact('food', 'categories', 'tags'));
     }
 
     /**
@@ -72,21 +79,26 @@ class FoodController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $request->validate([
+            'code' => 'unique:foods,code,' . $id,
+        ]);
+
         $name = $request->name;
         $code = $request->code;
         $price = $request->price;
         $category_id = $request->category;
         $tags = $request->tags;
 
-        $data = [
+        $food = Food::find($id);
+        $food->update([
             'name' => $name,
             'code' => $code,
             'price' => $price,
             'category_id' => $category_id,
-            'tags' => $tags,
-        ];
+        ]);
 
-        Food::where('id', $id)->update($data);
+        $food->tags()->sync($tags);
+
         return redirect()->route('view-foods');
     }
 
