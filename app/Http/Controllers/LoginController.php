@@ -15,7 +15,6 @@ class LoginController extends Controller
 
     public function login(Request $request){
         $credentials = $request->only('username', 'password');
-        $credentials['password'] = md5($credentials['password']);
         $query = DB::table('employees')
             ->where('username', $credentials['username'])
             ->where('password', $credentials['password'])

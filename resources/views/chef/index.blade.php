@@ -28,15 +28,17 @@
         }
 
         .table-container {
-            width: 90%;
+            width: 100%;
             height: 90vh;
             overflow-y: auto;
             padding: 20px;
             background-color: white;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             border-radius: 10px;
-            margin-left: 250px; /* Adjust this to match your sidebar width */
-        }
+            @if(session('user_id'))
+                margin-left: 300px; /* Add margin to avoid overlap with sidebar */
+            @endif
+}
 
         .order-table {
             width: 100%;
@@ -45,9 +47,8 @@
 
         .order-table th, .order-table td {
             border: 1px solid #ddd;
-            padding: 10px;
+            padding: 4px;
             text-align: left;
-            font-size: 25px;
         }
 
         .order-table th {
@@ -64,7 +65,6 @@
             padding: 5px;
             border: 1px solid #ddd;
             text-align: center;
-            font-size: 25px;
         }
 
         .btn-cancel, .btn-complete {
@@ -89,11 +89,10 @@
 
         .item-row td {
             padding: 5px 0;
-            font-size: 30px;
         }
 
         .action-form {
-            display: inline;
+            display: inline-block;
         }
     </style>
 </head>
@@ -104,96 +103,31 @@
 @endif
 
 <div class="table-container">
-    <table class="order-table">
-        <thead>
-        <tr>
-            <th>REF</th>
-            <th>Items</th>
-            <th>Actions</th>
-            <th>Waiter</th>
-            <th>Time</th>
-        </tr>
-        </thead>
-        <tbody>
-        @foreach($recentOrders as $order)
-            @php
-                $pendingItems = DB::table('order_details')
-                                  ->join('foods', 'order_details.food_id', '=', 'foods.id')
-                                  ->join('categories', 'foods.category_id', '=', 'categories.id')
-                                  ->where('order_details.order_id', $order->id)
-                                  ->where('order_details.status', 'pending')
-                                  ->where('categories.name', 'food')
-                                  ->select('order_details.*')
-                                  ->get();
-
-                // Check if the buttons should be disabled
-                $disableButtons = isset($user);
-            @endphp
-            @if($pendingItems->isNotEmpty())
-                <tr>
-                    <td>{{ $order->id }}</td>
-                    @php
-                        $waiter = DB::table('employees')->where('role', 'waiter')->where('id', $order->waiter_id)->first();
-                    @endphp
-                    <td>
-                        <table class="item-table">
-                            <tr class="item-row">
-                                <th>Item</th>
-                                <th>Count</th>
-                                <th>Actions</th>
-                            </tr>
-                            @foreach($pendingItems as $item)
-                                @php
-                                    $food = Food::find($item->food_id);
-                                @endphp
-                                <tr class="item-row">
-                                    <td>{{ $food->name }}</td>
-                                    <td>{{ $item->quantity }}</td>
-                                    <td>
-                                        <form class="action-form" action="{{ route('update-order') }}" method="POST">
-                                            @csrf
-                                            <input type="hidden" name="order_id" value="{{ $order->id }}">
-                                            <input type="hidden" name="item_id" value="{{ $item->id }}">
-                                            <input type="hidden" name="action" value="cancel">
-                                            <button type="submit" class="btn-cancel {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Cancel</button>
-                                        </form>
-                                        <form class="action-form" action="{{ route('update-order') }}" method="POST">
-                                            @csrf
-                                            <input type="hidden" name="order_id" value="{{ $order->id }}">
-                                            <input type="hidden" name="item_id" value="{{ $item->id }}">
-                                            <input type="hidden" name="action" value="complete">
-                                            <button type="submit" class="btn-complete {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Completed</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </table>
-                    </td>
-                    <td>
-                        <form class="action-form" action="{{ route('update-order') }}" method="POST">
-                            @csrf
-                            <input type="hidden" name="order_id" value="{{ $order->id }}">
-                            <input type="hidden" name="item_id" value="">
-                            <input type="hidden" name="action" value="cancel">
-                            <button type="submit" class="btn-cancel {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Cancel</button>
-                        </form>
-                        <br><br>
-                        <form class="action-form" action="{{ route('update-order') }}" method="POST">
-                            @csrf
-                            <input type="hidden" name="order_id" value="{{ $order->id }}">
-                            <input type="hidden" name="item_id" value="">
-                            <input type="hidden" name="action" value="complete">
-                            <button type="submit" class="btn-complete {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Completed</button>
-                        </form>
-                    </td>
-                    <td>{{ $waiter->username }}</td>
-                    <td>{{ $order->created_at->diffForHumans() }}</td>
-                </tr>
-            @endif
-        @endforeach
-        </tbody>
-    </table>
+    @include('chef.partials.orders_table')
 </div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    function fetchOrders() {
+        $.ajax({
+            url: '{{ route("chef") }}',
+            type: 'GET',
+            success: function(data) {
+                // Update the order table with the response data
+                $('.table-container').html(data);
+            },
+            error: function(error) {
+                console.error("There was an error fetching the orders:", error);
+            }
+        });
+    }
+
+    // Fetch orders every 10 seconds
+    setInterval(fetchOrders, 5000);
+
+    // Initial fetch
+    fetchOrders();
+</script>
 
 </body>
 </html>
