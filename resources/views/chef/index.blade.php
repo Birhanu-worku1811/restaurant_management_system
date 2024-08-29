@@ -36,8 +36,8 @@
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             border-radius: 10px;
             @if(session('user_id'))
-                margin-left: 300px; /* Add margin to avoid overlap with sidebar */
-            @endif
+                margin-left: 135px; /* Add margin to avoid overlap with sidebar */
+        @endif
 }
 
         .order-table {
