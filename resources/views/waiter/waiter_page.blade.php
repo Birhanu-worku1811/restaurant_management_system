@@ -255,7 +255,7 @@
     <!-- Food Container -->
     <div class="container">
         <div style="display: flex; align-items: center; justify-content: space-between;">
-            <a href="" style="text-decoration: none; font-size: 40px; margin-right: 15px; display: flex; align-items: center; background-color: green; color: white">
+            <a href="{{route('waiter')}}" style="text-decoration: none; font-size: 40px; margin-right: 15px; display: flex; align-items: center; background-color: green; color: white">
                 &#8592; <!-- This is the back arrow icon -->
             </a>
             <h1 style="flex: 1; text-align: left; color: green; font-size: 25px;">{{$waiter->username}}</h1>
