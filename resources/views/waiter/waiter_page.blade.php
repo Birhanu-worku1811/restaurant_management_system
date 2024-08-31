@@ -254,7 +254,14 @@
 <div class="wrapper">
     <!-- Food Container -->
     <div class="container">
-        <h1>Foods</h1>
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+            <a href="{{route('waiter')}}" style="text-decoration: none; font-size: 40px; margin-right: 15px; display: flex; align-items: center; background-color: green; color: white">
+                &#8592; <!-- This is the back arrow icon -->
+            </a>
+            <h1 style="flex: 1; text-align: left; color: green; font-size: 25px;">{{$waiter->username}}</h1>
+            <h1 style="flex: 1; text-align: center;">Foods</h1>
+            <div style="flex: 1;"></div>
+        </div>
         <br>
         <div class="filters">
             <!-- "All" Button -->
@@ -293,6 +300,14 @@
 
     <!-- Drinks Container -->
     <div class="container">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+            <a href="{{route('waiter')}}" style="text-decoration: none; font-size: 40px; margin-right: 15px; display: flex; align-items: center; background-color: green; color: white">
+                &#8592; <!-- This is the back arrow icon -->
+            </a>
+            <h1 style="flex: 1; text-align: left; color: green; font-size: 25px;">{{$waiter->username}}</h1>
+            <h1 style="flex: 1; text-align: center;">Foods</h1>
+            <div style="flex: 1;"></div>
+        </div>
         <h1>Drinks</h1>
         <br>
         <div class="filters">
