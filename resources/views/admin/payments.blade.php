@@ -756,6 +756,71 @@
             document.getElementById('remaining').value = remaining.toFixed(2);
         }
     });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const paymentForm = document.getElementById('paymentForm');
+        const waiterIdInput = document.getElementById('waiterId');
+        const remainingInput = document.getElementById('remaining');
+
+        // Select waiter row
+        const waiterRows = document.querySelectorAll('#waitersTable tbody tr');
+        waiterRows.forEach(row => {
+            row.addEventListener('click', function () {
+                waiterRows.forEach(r => r.classList.remove('selected'));
+                row.classList.add('selected');
+                waiterIdInput.value = row.getAttribute('data-waiter-id');
+            });
+        });
+
+        // Form submission event
+        paymentForm.addEventListener('submit', function (event) {
+            let errorMessage = '';
+
+            // Check if a waiter is selected
+            if (!waiterIdInput.value) {
+                errorMessage += 'Please select a waiter.\n';
+            }
+
+            // Check if remaining value is less than zero
+            const remainingValue = parseFloat(remainingInput.value);
+            if (!isNaN(remainingValue) && remainingValue < 0) {
+                errorMessage += 'Remaining amount cannot be less than zero.\n';
+            }
+
+            // If there's any error, prevent form submission and show error messages
+            if (errorMessage) {
+                event.preventDefault();
+                displayError(errorMessage);
+            }
+        });
+
+        function displayError(message) {
+            const errorContainer = document.createElement('div');
+            errorContainer.className = 'error';
+            errorContainer.textContent = message;
+            paymentForm.prepend(errorContainer);
+
+            // Remove the error message after 10 seconds
+            setTimeout(() => {
+                if (errorContainer) {
+                    errorContainer.remove();
+                }
+            }, 10000);
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        // Select all inputs where only numbers should be allowed
+        const numberInputs = document.querySelectorAll('input[type="text"][id="cash"], input[type="text"][id="bank"], input[type="text"][id="returned"], input[type="text"][id="outcome"], input[type="text"][id="remaining"]');
+
+        numberInputs.forEach(input => {
+            input.addEventListener('input', function (e) {
+                // Remove any non-numeric characters
+                this.value = this.value.replace(/[^0-9.]/g, '');
+            });
+        });
+    });
+
 </script>
 
 
