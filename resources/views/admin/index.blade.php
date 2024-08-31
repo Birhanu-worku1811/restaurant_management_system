@@ -31,6 +31,7 @@
         .content h1 {
             color: #fff;
             margin-bottom: 20px;
+            font-size: 1.5rem; /* Decrease font size for main title */
         }
 
         .chart-container {
@@ -40,12 +41,22 @@
         .chart-container h2 {
             margin-bottom: 10px;
             color: #333;
+            font-size: 1.25rem; /* Decrease font size for chart titles */
         }
 
         .card-header {
             background-color: #f8f9fa;
             color: #333;
             border-bottom: 1px solid #dee2e6;
+            font-size: 1rem; /* Decrease font size for card headers */
+        }
+
+        .card h3 {
+            font-size: 1rem; /* Decrease font size for sub-headings */
+        }
+
+        .card h2 {
+            font-size: 1.5rem; /* Decrease font size for totals */
         }
     </style>
 </head>

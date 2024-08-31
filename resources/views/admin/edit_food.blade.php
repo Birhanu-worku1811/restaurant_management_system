@@ -110,6 +110,32 @@
             box-sizing: border-box;
         }
 
+        /* Enhanced checkbox styling */
+        .form-container .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px; /* Add spacing between checkboxes */
+            justify-content: flex-start; /* Align checkboxes to the left */
+            margin-bottom: 20px;
+        }
+
+        .form-container .tags-container div {
+            display: flex;
+            align-items: center;
+            background-color: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .form-container .tags-container input[type="checkbox"] {
+            margin-right: 8px; /* Space between checkbox and label */
+        }
+
+        .form-container .tags-container label {
+            margin: 0;
+            font-size: 14px; /* Font size for checkbox labels */
+        }
+
         .form-container .error {
             color: red;
             font-size: 12px;
@@ -160,8 +186,11 @@
             <label for="category">Category</label>
             <select id="category" name="category" required>
                 <option value="">Select Category</option>
-                <option value="1" {{ $food->category->name == 'Food' ? 'selected' : '' }}>Food</option>
-                <option value="2" {{ $food->category->name == 'Drink' ? 'selected' : '' }}>Drink</option>
+                @foreach($categories as $category)
+                    <option value="{{ $category->id }}" {{ $food->category_id == $category->id ? 'selected' : '' }}>
+                        {{ $category->name }}
+                    </option>
+                @endforeach
             </select>
             @if ($errors->has('category'))
                 <div class="error">{{ $errors->first('category') }}</div>
@@ -169,7 +198,15 @@
 
             <!-- Tags Field -->
             <label for="tags">Tags</label>
-            <input type="text" id="tags" name="tags" placeholder="Enter comma separated tags" value="{{ $food->tags }}">
+            <div class="tags-container">
+                @foreach($tags as $tag)
+                    <div>
+                        <input type="checkbox" id="tag_{{ $tag->id }}" name="tags[]" value="{{ $tag->id }}"
+                            {{ $food->tags->contains($tag->id) ? 'checked' : '' }}>
+                        <label for="tag_{{ $tag->id }}">{{ $tag->name }}</label>
+                    </div>
+                @endforeach
+            </div>
             @if ($errors->has('tags'))
                 <div class="error">{{ $errors->first('tags') }}</div>
             @endif

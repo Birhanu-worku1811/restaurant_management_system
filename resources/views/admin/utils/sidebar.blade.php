@@ -81,9 +81,10 @@
         </li>
         <li>
             <a href="{{route('view-payments')}}" class="main-link"><h3>Payments</h3></a>
+            <a href="{{route('tags')}}" class="main-link"><h3>Tags</h3></a>
+            <a href="{{route('change_employee_password')}}" class="main-link"><h3>Employees Password</h3></a>
             <a href="{{route('chef')}}" class="main-link"><h3>Kitchen Orders</h3></a>
             <a href="{{route('baresta')}}" class="main-link"><h3>Baresta Orders</h3></a>
-            <a href="{{route('change_employee_password')}}" class="main-link"><h3>Employees Password</h3></a>
         </li>
     </ul>
 </div>

@@ -6,6 +6,7 @@ use App\Http\Controllers\FoodController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\TagController;
 use App\Http\Controllers\WaiterController;
 use App\Http\Middleware\AdminMiddleware;
 use App\Models\Food;
@@ -24,7 +25,8 @@ Route::get('/', function () {
 })->name('landing');
 
 // waiter index page
-Route::get('/waiter', [WaiterController::class, 'waiterPage'])->name('waiter');
+Route::get('/waiter', [WaiterController::class, 'waiter_selector'])->name('waiter');
+Route::get('/waiter-page/{id}', [WaiterController::class, 'waiterPage'])->name('waiter-page');
 
 // add orders
 Route::post('/add-orders', [OrderController::class, 'store'])->name('add-orders');
@@ -103,7 +105,7 @@ Route::prefix('admin')->group(function () {
     Route::get('/payments', [PaymentController::class, 'index'])->name('view-payments')->middleware(AdminMiddleware::class);
     Route::post('/pay', [PaymentController::class, 'store'])->name('pay')->middleware(AdminMiddleware::class);
     Route::get('/change_employee_password', function (){
-        return view('admin.change_employee_password');
+        return view('admin.change_password');
     })->name('change_employee_password')->middleware(AdminMiddleware::class);
     Route::post('change_employee_password', function (Request $request) {
         $given_current_password = $request->current_password;
@@ -124,8 +126,54 @@ Route::prefix('admin')->group(function () {
             return redirect()->back()->with('success', 'Password has been changed!');
         }
         return redirect()->back()->with('error', 'Something went wrong!');
-    })->name('changePassword');
+    })->name('changePassword')->middleware(AdminMiddleware::class);
+
+    Route::get('/tags', [TagController::class, 'index'])->name('tags')->middleware(AdminMiddleware::class);
+    Route::post('/add-tag', [TagController::class, 'store'])->name('add-tag')->middleware(AdminMiddleware::class);
+    Route::put('/update-tag/{id}', [TagController::class, 'update'])->name('update-tag')->middleware(AdminMiddleware::class);
+    Route::delete('/delete-tag/{id}', [TagController::class, 'destroy'])->name('delete-tag')->middleware(AdminMiddleware::class);
+
+    Route::post('change_admin_password', function (Request $request) {
+        // Fetch the current password input from the request
+        $given_current_password = $request->current_password;
+
+        // Retrieve the admin user by username
+        $user = User::where('username', 'admin')->first();
+
+        // Fetch the current encrypted password from the database
+        $current_password = $user->password;
+
+        // Compare the MD5 hash of the given current password with the stored password
+        if (md5($given_current_password) != $current_password) {
+            return back()->with('error', 'Wrong current password!');
+        }
+
+        // Validate the new password and confirmation
+        $request->validate([
+            'current_password' => 'required',
+            'new_password' => 'required|confirmed',
+        ]);
+
+        // Encrypt the new password using MD5
+        $new_password = md5($request->new_password);
+
+        // Update the password in the database
+        $password_updated = User::where('username', 'admin')->update(['password' => $new_password]);
+
+        // Check if the password update was successful
+        if ($password_updated) {
+            return redirect()->back()->with('success', 'Password has been changed!');
+        }
+
+        // Return an error message if something went wrong
+        return redirect()->back()->with('error', 'Something went wrong!');
+    })->name('change-admin-password')->middleware(AdminMiddleware::class);
 });
+
+Route::get('/payments/filter', [PaymentController::class, 'filterPayments']);
+Route::delete('/payments/{id}', [PaymentController::class, 'destroy'])->name('delete-payment');
+Route::put('/update-payment/{id}', [PaymentController::class, 'update'])->name('update-payment');
+
 
 Route::get('/logout', function (){
     session()->flush();

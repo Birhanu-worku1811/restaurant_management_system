@@ -118,6 +118,32 @@
             margin-bottom: 10px;
         }
 
+        /* Tags container */
+        .form-container #tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Tag items */
+        .form-container #tags div {
+            display: flex;
+            align-items: center;
+            padding: 5px 10px;
+            background-color: #e0e0e0;
+            border-radius: 20px;
+        }
+
+        .form-container #tags div input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
         .form-container button[type="submit"] {
             width: 100%;
             background-color: grey;
@@ -177,7 +203,14 @@
 
             <!-- Tags Field -->
             <label for="tags">Tags</label>
-            <input type="text" id="tags" name="tags" placeholder="Enter comma separated tags" value="{{ old('tags') }}">
+            <div id="tags">
+                @foreach($tags as $tag)
+                    <div>
+                        <input type="checkbox" id="tag_{{ $tag->id }}" name="tags[]" value="{{ $tag->id }}" {{ in_array($tag->id, old('tags', [])) ? 'checked' : '' }}>
+                        <label for="tag_{{ $tag->id }}">{{ $tag->name }}</label>
+                    </div>
+                @endforeach
+            </div>
             @if ($errors->has('tags'))
                 <div class="error">{{ $errors->first('tags') }}</div>
             @endif

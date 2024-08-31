@@ -22,6 +22,7 @@
             border-radius: 10px;
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
             width: 300px;
+            margin-bottom: 20px; /* Add space between the two containers */
         }
 
         h2 {
@@ -92,7 +93,7 @@
 <body>
 @include('admin.utils.sidebar')
 <div class="container">
-    <h2>Change Password</h2>
+    <h2>Change User Password</h2>
 
     <!-- Display success message -->
     @if(session('success'))

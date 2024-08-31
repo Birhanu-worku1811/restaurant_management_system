@@ -1,3 +1,4 @@
+@php use Illuminate\Support\Facades\DB; @endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,13 +10,13 @@
             font-family: Arial, sans-serif;
             background-color: #f4f4f4;
             margin: 0;
-            padding: 20px;
+            /*padding: 20px;*/
             color: #333;
             background-image: url("{{ asset('images/landing_background.png') }}");
         }
         .container {
-            display: flex;
-            justify-content: space-between;
+            display:  flex;
+            justify-content: flex-end; /* Change to flex-end to align items to the right */
             background-color: #fff;
             border-radius: 8px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -38,24 +39,24 @@
         .section h2 {
             text-align: center;
             color: #007BFF;
-            margin-bottom: 20px;
-            font-size: 24px;
+            /*margin-bottom: 20px;*/
+            font-size: 18px;
         }
         .waiters-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 20px;
+            /*margin-bottom: 20px;*/
             cursor: pointer;
         }
         .waiters-table th, .waiters-table td {
             border: 1px solid #ddd;
-            padding: 12px;
+            /*padding: 12px;*/
             text-align: left;
         }
         .waiters-table th {
             background-color: #007BFF;
             color: #fff;
-            font-weight: bold;
+            /*font-weight: bold;*/
         }
         .waiters-table td {
             background-color: #f9f9f9;
@@ -67,7 +68,7 @@
             background-color: #d1e7ff;
         }
         .form-group {
-            margin: 10px 0;
+            margin: 7px 0;
             display: flex;
         }
         .form-group label {
@@ -75,11 +76,11 @@
             padding-right: 5px;
             align-self: center;
             color: #007BFF;
-            font-weight: bold;
+            /*font-weight: bold;*/
         }
         .form-group input {
             flex: 2;
-            padding: 10px;
+            /*padding: 10px;*/
             border-radius: 4px;
             border: 1px solid #ddd;
             box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -90,17 +91,17 @@
             outline: none;
         }
         .totals-group {
-            margin: 15px 0;
+            /*margin: 15px 0;*/
         }
         .totals-group label {
             display: block;
-            margin-bottom: 5px;
+            /*margin-bottom: 5px;*/
             color: #007BFF;
-            font-weight: bold;
+            /*font-weight: bold;*/
         }
         .totals-group input {
             width: 100%;
-            padding: 10px;
+            /*padding: 10px;*/
             border-radius: 4px;
             border: 1px solid #ddd;
             box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -117,7 +118,7 @@
         .save-button {
             display: flex;
             justify-content: center;
-            margin-top: 20px;
+            /*margin-top: 20px;*/
         }
         .save-button button {
             padding: 10px 20px;
@@ -138,105 +139,427 @@
         }
         .today-total {
             text-align: center;
-            margin-top: 20px;
+            /*margin-top: 20px;*/
             font-size: 18px;
             color: #28a745;
+        }
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            /*margin-top: 20px;*/
+        }
+        .orders-table th, .orders-table td {
+            border: 1px solid #ddd;
+            padding: 3px;
+            text-align: left;
+        }
+        .orders-table th {
+            background-color: #007BFF;
+            color: #fff;
+            font-weight: bold;
+        }
+        .orders-table td {
+            background-color: #f9f9f9;
+        }
+        .hidden {
+            display: none;
+        }
+
+        .date-range-filter {
+            display: flex;
+            justify-content: center;
+            /*margin-top: 20px;*/
+        }
+        .date-range-filter input {
+            margin: 0 10px;
+            /*padding: 10px;*/
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .payments-table {
+            width: 100%;
+            border-collapse: collapse;
+            /*margin-top: 20px;*/
+        }
+        .payments-table th, .payments-table td {
+            border: 1px solid #ddd;
+            /*padding: 12px;*/
+            text-align: left;
+        }
+        .payments-table th {
+            background-color: #007BFF;
+            color: #fff;
+            font-weight: bold;
+        }
+        .payments-table td {
+            background-color: #f9f9f9;
+        }
+
+        .payments-section {
+            background-color: white;
+            /*padding: 30px;*/
+            margin-left: 290px;
+        }
+        .parent {
+            display: grid;
+            margin-left: 300px;
+        }
+
+        .modal-header {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        .modal-footer .btn-secondary {
+            background-color: #6c757d;
+        }
+
+        .modal-footer .btn-danger {
+            background-color: #dc3545;
+        }
+
+        .modal-footer .btn-danger:hover, .modal-footer .btn-secondary:hover {
+            opacity: 0.8;
         }
     </style>
 </head>
 <body>
 @include('admin.utils.header')
 @include('admin.utils.sidebar')
-<div class="container">
-    <div class="section">
-        <h2>Waiters List</h2>
-        <table class="waiters-table" id="waitersTable">
-            <thead>
-            <tr>
-                <th>First Name</th>
-                <th>Last Name</th>
-            </tr>
-            </thead>
-            <tbody>
-            @foreach($waiters as $waiter)
-                <tr data-waiter-id="{{ $waiter->id }}">
-                    <td>{{ $waiter->first_name }}</td>
-                    <td>{{ $waiter->last_name }}</td>
-                </tr>
-            @endforeach
-            </tbody>
-        </table>
-    </div>
-    <div class="section">
-        <h2>Receive Payment</h2>
-        <div class="today-total" id="todayTotal">Today's Total: ETB 0.00</div>
-        <form id="paymentForm" action="{{ route('pay') }}" method="post">
-            @csrf
-            <input type="hidden" id="waiterId" name="waiter_id">
-            <div class="form-group">
-                <label for="date">Date</label>
-                <input type="date" id="date" name="date" value="{{ today() }}">
-            </div>
-            <div class="form-group">
-                <label for="cash">Cash</label>
-                <input type="text" id="cash" name="cash">
-            </div>
-            <div class="form-group">
-                <label for="bank">Bank</label>
-                <input type="text" id="bank" name="bank">
-            </div>
-            <div class="form-group">
-                <label for="returned">Returned</label>
-                <input type="text" id="returned" name="returned" value="" disabled>
-            </div>
-            <div class="form-group">
-                <label for="remaining">Remaining</label>
-                <input type="text" id="remaining" name="remaining" disabled>
-            </div>
-            <div class="save-button">
-                <button type="submit">Save</button>
-            </div>
 
-            @if(session('success'))
-                <p style="color: green">{{ session('success') }}</p>
-            @endif
-            @if($errors->any())
-                <div class="error">
-                    <ul>
-                        @foreach($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
+<div class="parent">
+    <div class="container">
+        <div class="section">
+            <h2>Waiters List</h2>
+            <table class="waiters-table" id="waitersTable">
+                <thead>
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach($waiters as $waiter)
+                    <tr data-waiter-id="{{ $waiter->id }}">
+                        <td>{{ $waiter->first_name }}</td>
+                        <td>{{ $waiter->last_name }}</td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        </div>
+        <div class="section">
+            <h2>Receive Payment</h2>
+            <div class="today-total">
+                <label for="todayTotal">Today's Total: </label>
+                <input type="text" id="todayTotal" value="ETB 0.00" disabled>
+            </div>
+            <form id="paymentForm" action="{{ route('pay') }}" method="post">
+                @csrf
+                <input type="hidden" id="waiterId" name="waiter_id">
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date" value="{{ now()->toDateString() }}">
                 </div>
-            @endif
-        </form>
-    </div>
-    <div class="section">
-        <h2>Totals</h2>
-        <div class="totals-group">
-            <label for="total-cash">Total Cash</label>
-            <input type="text" id="total-cash" disabled>
+                <div class="form-group">
+                    <label for="cash">Cash</label>
+                    <input type="text" id="cash" name="cash">
+                </div>
+                <div class="form-group">
+                    <label for="bank">Bank</label>
+                    <input type="text" id="bank" name="bank">
+                </div>
+                <div class="form-group">
+                    <label for="returned">Returned</label>
+                    <input type="text" id="returned" name="returned" value="">
+                </div>
+                <div class="form-group">
+                    <label for="outcome">Outcome</label>
+                    <input type="text" id="outcome" name="outcome" value="">
+                </div>
+                <div class="form-group">
+                    <label for="remaining">Remaining</label>
+                    <input type="text" id="remaining" name="remaining" disabled>
+                </div>
+                <div class="save-button">
+                    <button type="submit">Save</button>
+                </div>
+
+                @if(session('success'))
+                    <p style="color: green">{{ session('success') }}</p>
+                @endif
+                @if($errors->any())
+                    <div class="error">
+                        <ul>
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+            </form>
         </div>
-        <div class="totals-group">
-            <label for="total-bank">Total Bank</label>
-            <input type="text" id="total-bank" disabled>
+        <div class="section hidden" id="ordersSection">
+            <h2>Today's Orders</h2>
+            <table class="orders-table" id="ordersTable">
+                <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Orders will be populated here by JavaScript -->
+                </tbody>
+            </table>
         </div>
-        <div class="totals-group">
-            <label for="total-returned">Total returned</label>
-            <input type="text" id="total-returned" disabled>
-        </div>
-        <div class="totals-group">
-            <label for="total-remaining">Total Remaining</label>
-            <input type="text" id="total-remaining" disabled>
-        </div>
-        <div class="totals-group">
-            <label for="all-total">All Total</label>
-            <input type="text" id="all-total" disabled>
+        <div class="section">
+            <h2>Totals</h2>
+            <div class="totals-group">
+                <label for="total-cash">Total Cash</label>
+                <input type="text" id="total-cash" disabled>
+            </div>
+            <div class="totals-group">
+                <label for="total-bank">Total Bank</label>
+                <input type="text" id="total-bank" disabled>
+            </div>
+            <div class="totals-group">
+                <label for="total-returned">Total returned</label>
+                <input type="text" id="total-returned" disabled>
+            </div>
+            <div class="totals-group">
+                <label for="total-outcome">Total Outcome</label>
+                <input type="text" id="total-outcome" disabled>
+            </div>
+            <div class="totals-group">
+                <label for="total-remaining">Total Remaining</label>
+                <input type="text" id="total-remaining" disabled>
+            </div>
+            <div class="totals-group">
+                <label for="all-total">All Total</label>
+                <input type="text" id="all-total" disabled>
+            </div>
         </div>
     </div>
 </div>
 
+
+
+<div class="payments-section">
+    <p style="text-align: center; font-weight: bold">All Payments</p>
+    <div class="date-range-filter">
+        <label for="referenceSearch">Search by Reference:</label>
+        <input type="text" id="referenceSearch" placeholder="Enter reference...">
+        <label for="startDate">Start Date:</label>
+        <input type="date" id="startDate">
+        <label for="endDate">End Date:</label>
+        <input type="date" id="endDate">
+        <button id="filterButton">Filter</button>
+    </div>
+    <table class="payments-table" id="paymentsTable">
+        <thead>
+        <tr>
+            <th>REF</th>
+            <th>Waiter</th>
+            <th>Date</th>
+            <th>Cash</th>
+            <th>Bank</th>
+            <th>Returned</th>
+            <th>Outcome</th>
+            <th>Remaining</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach($allPayments as $payment)
+            @php
+                $waiter = DB::table('employees')
+                ->where('id', $payment->waiter_id)
+                ->first();
+            @endphp
+            <tr>
+                <td>{{ $payment->id }}</td>
+                <td>{{ $waiter->username }}</td>
+                <td>{{ $payment->date }}</td>
+                <td>{{ $payment->cash }}</td>
+                <td>{{ $payment->bank }}</td>
+                <td>{{ $payment->returned }}</td>
+                <td>{{ $payment->outcome }}</td>
+                <td>{{ $payment->unpaid }}</td>
+                <td>
+                    <button class="btn btn-warning edit-button" data-bs-toggle="modal" data-bs-target="#editTagModal" data-id="{{ $payment->id }}" data-cash="{{ $payment->cash }}" data-bank="{{ $payment->bank }}" data-returned="{{ $payment->returned }}" data-outcome="{{ $payment->outcome }}" data-remaining="{{ $payment->unpaid }}">Edit</button>
+                    <button class="btn btn-danger delete-button" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-id="{{ $payment->id }}">Delete</button>
+                </td>
+            </tr>
+        @endforeach
+        </tbody>
+    </table>
+</div>
+
+<!-- Edit Tag Modal -->
+<div class="modal fade" id="editTagModal" tabindex="-1" aria-labelledby="editTagModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editTagModalLabel">Edit Payment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" action="" method="POST">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" id="paymentId" name="payment_id">
+                    <div class="mb-3">
+                        <label for="editCash" class="form-label">Cash</label>
+                        <input type="text" class="form-control" id="editCash" name="cash" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editBank" class="form-label">Bank</label>
+                        <input type="text" class="form-control" id="editBank" name="bank" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editReturned" class="form-label">Returned</label>
+                        <input type="text" class="form-control" id="editReturned" name="returned" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editOutcome" class="form-label">Outcome</label>
+                        <input type="text" class="form-control" id="editOutcome" name="outcome" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editRemaining" class="form-label">Remaining</label>
+                        <input type="text" class="form-control" id="editRemaining" name="remaining" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmDeleteModalLabel">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete this payment?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <input type="hidden" id="deletePaymentId" name="payment_id">
+                    <button type="submit" class="btn btn-danger">DELETE</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS and Popper.js -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+
 <script>
+    // Search by reference input
+    document.getElementById('referenceSearch').addEventListener('input', filterByReference);
+
+    function filterByReference() {
+        const referenceSearch = this.value; // Get the input as a string
+        const table = document.getElementById('paymentsTable');
+        const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const reference = row.cells[0].textContent; // Get the reference from the table as a string
+
+            // Check if the reference contains the input value (case insensitive)
+            const matchesReference = reference.includes(referenceSearch); // Allow empty input to show all
+
+            if (matchesReference) {
+                row.style.display = ''; // Show row
+            } else {
+                row.style.display = 'none'; // Hide row
+            }
+        }
+    }
+
+    // Date range filter functionality
+    document.getElementById('startDate').addEventListener('change', filterByDate);
+    document.getElementById('endDate').addEventListener('change', filterByDate);
+
+    function filterByDate() {
+        const startDate = new Date(document.getElementById('startDate').value);
+        const endDate = new Date(document.getElementById('endDate').value);
+        const table = document.getElementById('paymentsTable');
+        const rows = table.getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const date = new Date(row.cells[2].textContent); // Get the date from the table
+
+            // Check if the date is within the range
+            const matchesDate = (!startDate || date >= startDate) && (!endDate || date <= endDate);
+
+            if (matchesDate) {
+                row.style.display = ''; // Show row
+            } else {
+                row.style.display = 'none'; // Hide row
+            }
+        }
+    }
+
+    const deleteButtons = document.querySelectorAll('.delete-button');
+    const deleteForm = document.getElementById('deleteForm');
+
+    deleteButtons.forEach(button => {
+        button.addEventListener('click', function () {
+            const paymentId = button.getAttribute('data-id');
+            deleteForm.action = `/delete-payment/${paymentId}`;
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const editButtons = document.querySelectorAll('.edit-button');
+        const editForm = document.getElementById('editForm');
+        const paymentIdInput = document.getElementById('paymentId');
+        const editCashInput = document.getElementById('editCash');
+        const editBankInput = document.getElementById('editBank');
+        const editReturnedInput = document.getElementById('editReturned');
+        const editOutcomeInput = document.getElementById('editOutcome');
+        const editRemainingInput = document.getElementById('editRemaining');
+
+        editButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                const paymentId = button.getAttribute('data-id');
+                const cash = button.getAttribute('data-cash');
+                const bank = button.getAttribute('data-bank');
+                const returned = button.getAttribute('data-returned');
+                const outcome = button.getAttribute('data-outcome');
+                const remaining = button.getAttribute('data-remaining');
+
+                // Set the action for the form to the update route
+                editForm.action = `/update-payment/${paymentId}`;
+
+                // Populate the inputs in the modal
+                paymentIdInput.value = paymentId;
+                editCashInput.value = cash;
+                editBankInput.value = bank;
+                editReturnedInput.value = returned;
+                editOutcomeInput.value = outcome;
+                editRemainingInput.value = remaining;
+            });
+        });
+    });
+
     document.addEventListener('DOMContentLoaded', function () {
         const waitersTable = document.getElementById('waitersTable');
         let selectedRow = null;
@@ -245,6 +568,7 @@
             cash: document.getElementById('total-cash'),
             bank: document.getElementById('total-bank'),
             returned: document.getElementById('total-returned'),
+            outcome: document.getElementById('total-outcome'),
             remaining: document.getElementById('total-remaining'),
             allTotal: document.getElementById('all-total')
         };
@@ -257,12 +581,56 @@
 
         const todayTotals = @json($todayTotals);
         const paymentsByWaiter = @json($paymentsByWaiter);
-        const cancelledOrdersByWaiter = @json($cancelledOrdersByWaiter); // Added this
+        const ordersByWaiter = @json($ordersByWaiter);
+        const allPayments = @json($allPayments);
+        const waiters = @json($waiters);
+
+        const ordersSection = document.getElementById('ordersSection');
+
+        function resetPaymentsTable() {
+            const paymentsTableBody = document.getElementById('paymentsTable').querySelector('tbody');
+            paymentsTableBody.innerHTML = '';  // Clear previous rows
+
+            allPayments.forEach(payment => {
+                const waiter = waiters.find(w => w.id == payment.waiter_id);  // Find the waiter object by ID
+                const waiterName = `${waiter.first_name} ${waiter.last_name}`;  // Construct the full name
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                <td>${payment.id}</td>
+                <td>${waiterName}</td>
+                <td>${payment.date}</td>
+                <td>${payment.cash}</td>
+                <td>${payment.bank}</td>
+                <td>${payment.returned}</td>
+                <td>${payment.outcome}</td>
+                <td>${payment.unpaid}</td>
+                <td>
+                    <button class="btn btn-warning edit-button" data-bs-toggle="modal" data-bs-target="#editTagModal" data-id="${payment.id}" data-cash="${payment.cash}" data-bank="${payment.bank}" data-returned="${payment.returned}" data-outcome="${payment.outcome}" data-remaining="${payment.unpaid}">Edit</button>
+                    <button class="btn btn-danger delete-button" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-id="${payment.id}">Delete</button>
+            `;
+                paymentsTableBody.appendChild(row);
+            });
+        }
 
         waitersTable.addEventListener('click', function (event) {
             const row = event.target.closest('tr');
             if (!row) return;
 
+            // Toggle selection for the clicked row
+            if (selectedRow === row) {
+                selectedRow.classList.remove('selected');
+                selectedRow = null;  // Deselect
+                document.getElementById('waiterId').value = '';  // Clear waiter ID
+                document.getElementById('todayTotal').value = 'ETB 0.00';  // Reset today's total
+                ordersSection.classList.add('hidden');  // Hide orders section
+                resetPaymentsTable(); // Show all payments
+                // Show all buttons again when no waiter is selected
+                toggleEditDeleteButtons(true);
+                return;  // Exit the function
+            }
+
+            // Deselect the previous row if it exists
             if (selectedRow) {
                 selectedRow.classList.remove('selected');
             }
@@ -275,39 +643,73 @@
 
             // Update today's total
             const todayTotal = parseFloat(todayTotals[waiterId]) || 0;
-            document.getElementById('todayTotal').textContent = `Today's Total: ETB ${todayTotal.toFixed(2)}`;
+            document.getElementById('todayTotal').value = `ETB ${todayTotal.toFixed(2)}`;
+
+            // Filter the payments table by the selected waiter
+            filterPaymentsByWaiter(waiterId);
 
             // Update payment totals
             const payments = paymentsByWaiter[waiterId] || [];
 
-            let totalCash = 0, totalBank = 0, totalReturned = 0, totalRemaining = 0, allTotal = 0;
+            let totalCash = 0, totalBank = 0, totalReturned = 0, totalOutcome = 0, totalRemaining = 0, allTotal = 0;
 
             payments.forEach(payment => {
                 totalCash += parseFloat(payment.cash) || 0;
                 totalBank += parseFloat(payment.bank) || 0;
                 totalReturned += parseFloat(payment.returned) || 0;
+                totalOutcome += parseFloat(payment.outcome) || 0;
+                totalRemaining += parseFloat(payment.unpaid) || 0;  // Add this line to accumulate remaining
             });
 
-            allTotal = totalCash + totalBank + totalReturned + totalRemaining;
+            allTotal = totalCash + totalBank + totalReturned + totalOutcome + totalRemaining;  // Include totalRemaining
 
             totals.cash.value = totalCash.toFixed(2);
             totals.bank.value = totalBank.toFixed(2);
             totals.returned.value = totalReturned.toFixed(2);
+            totals.outcome.value = totalOutcome.toFixed(2);
             totals.remaining.value = totalRemaining.toFixed(2);
             totals.allTotal.value = allTotal.toFixed(2);
 
-            // Calculate today's cancelled total for the selected waiter
-            const cancelledOrders = cancelledOrdersByWaiter[waiterId] || [];
-            const cancelledTotal = cancelledOrders.reduce((sum, order) => {
-                return sum + (parseFloat(order.price) * parseFloat(order.quantity));
-            }, 0);
-            document.getElementById('returned').value = cancelledTotal.toFixed(2);
+            // Clear the returned input field
+            document.getElementById('returned').value = '';
 
             updateRemaining(todayTotal);  // Calculate remaining when waiter is selected
+
+            // Populate today's orders table
+            const ordersTableBody = document.getElementById('ordersTable').querySelector('tbody');
+            ordersTableBody.innerHTML = ''; // Clear previous orders
+            const orders = ordersByWaiter[waiterId] || [];
+            orders.forEach(order => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                <td>${order.id}</td>
+                <td>${order.item}</td>
+                <td>${order.quantity}</td>
+                <td>${order.price}</td>
+                <td>${(order.quantity * order.price).toFixed(2)}</td>
+            `;
+                ordersTableBody.appendChild(row);
+            });
+
+            // Show the orders section
+            ordersSection.classList.remove('hidden');
+
+            // Hide edit and delete buttons when a waiter is selected
+            toggleEditDeleteButtons(false);
         });
 
-        // Update the remaining field whenever cash or bank changes
-        ['cash', 'bank'].forEach(id => {
+        function toggleEditDeleteButtons(show) {
+            editButtons.forEach(button => {
+                button.style.display = show ? 'inline-block' : 'none';
+            });
+
+            deleteButtons.forEach(button => {
+                button.style.display = show ? 'inline-block' : 'none';
+            });
+        }
+
+        // Update the remaining field whenever cash, bank, returned, or outcome changes
+        ['cash', 'bank', 'returned', 'outcome'].forEach(id => {
             document.getElementById(id).addEventListener('input', () => {
                 if (selectedRow) {
                     const todayTotal = parseFloat(todayTotals[selectedRow.dataset.waiterId]) || 0;
@@ -316,36 +718,46 @@
             });
         });
 
+        function filterPaymentsByWaiter(waiterId) {
+            const paymentsTableBody = document.getElementById('paymentsTable').querySelector('tbody');
+            paymentsTableBody.innerHTML = '';  // Clear previous rows
+
+            const filteredPayments = allPayments.filter(payment => payment.waiter_id == waiterId);
+            filteredPayments.forEach(payment => {
+                const waiter = waiters.find(w => w.id == waiterId);  // Find the waiter object by ID
+                const waiterName = `${waiter.first_name} ${waiter.last_name}`;  // Construct the full name
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                <td>${payment.id}</td>
+                <td>${waiterName}</td>
+                <td>${payment.date}</td>
+                <td>${payment.cash}</td>
+                <td>${payment.bank}</td>
+                <td>${payment.returned}</td>
+                <td>${payment.outcome}</td>
+                <td>${payment.unpaid}</td>
+                <td>
+                    <button class="btn btn-warning edit-button" data-bs-toggle="modal" data-bs-target="#editTagModal" data-id="${payment.id}" data-cash="${payment.cash}" data-bank="${payment.bank}" data-returned="${payment.returned}" data-outcome="${payment.outcome}" data-remaining="${payment.unpaid}">Edit</button>
+                    <button class="btn btn-danger delete-button" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-id="${payment.id}">Delete</button>
+            `;
+                paymentsTableBody.appendChild(row);
+            });
+        }
+
         function updateRemaining(todayTotal) {
             const cash = parseFloat(document.getElementById('cash').value) || 0;
             const bank = parseFloat(document.getElementById('bank').value) || 0;
+            const returned = parseFloat(document.getElementById('returned').value) || 0;
+            const outcome = parseFloat(document.getElementById('outcome').value) || 0;
 
-            const remaining = todayTotal - (cash + bank);
+            const totalReceived = cash + bank + returned;
+            const remaining = todayTotal - (totalReceived + outcome);
             document.getElementById('remaining').value = remaining.toFixed(2);
-
-            if (remaining < 0) {
-                saveButton.disabled = true;
-                errorElement.textContent = 'The total payments exceed today\'s total. Please adjust the amounts.';
-                errorElement.style.display = 'block';
-            } else if (!selectedRow) {
-                saveButton.disabled = true;
-                errorElement.textContent = 'Please select a waiter before submitting the form.';
-                errorElement.style.display = 'block';
-            } else {
-                saveButton.disabled = false;
-                errorElement.style.display = 'none';
-            }
         }
-
-        // Prevent form submission if no waiter is selected
-        saveButton.addEventListener('click', function (event) {
-            if (!selectedRow) {
-                event.preventDefault();
-                errorElement.textContent = 'Please select a waiter before submitting the form.';
-                errorElement.style.display = 'block';
-            }
-        });
     });
 </script>
+
+
 </body>
 </html>
