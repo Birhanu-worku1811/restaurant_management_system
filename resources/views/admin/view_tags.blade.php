@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Tags Management</title>
     <!-- Bootstrap CSS -->
@@ -17,7 +16,17 @@
 
         .container {
             margin-top: 50px;
-            margin-right: 20px;
+            margin-left: 250px; /* Adjust this value to match the width of your sidebar */
+            padding-right: 20px;
+        }
+
+        /* Adjust layout for smaller screens */
+        @media (max-width: 768px) {
+            .container {
+                margin-left: 0;
+                padding-left: 15px;
+                padding-right: 15px;
+            }
         }
 
         h2 {
@@ -42,6 +51,11 @@
         .table td {
             text-align: center;
             vertical-align: middle;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .btn-warning {
@@ -100,27 +114,31 @@
     @endif
 
     <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addTagModal">Add Tag</button>
-    <table class="table table-bordered">
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        @foreach($tags as $tag)
+
+    <!-- Responsive Table Wrapper -->
+    <div class="table-responsive">
+        <table class="table table-bordered">
+            <thead>
             <tr>
-                <td>{{ $tag->id }}</td>
-                <td>{{ $tag->name }}</td>
-                <td>
-                    <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editTagModal" data-tag-id="{{ $tag->id }}" data-tag-name="{{ $tag->name }}">Edit</button>
-                    <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-tag-id="{{ $tag->id }}">Delete</button>
-                </td>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Actions</th>
             </tr>
-        @endforeach
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+            @foreach($tags as $tag)
+                <tr>
+                    <td>{{ $tag->id }}</td>
+                    <td>{{ $tag->name }}</td>
+                    <td>
+                        <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editTagModal" data-tag-id="{{ $tag->id }}" data-tag-name="{{ $tag->name }}">Edit</button>
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-tag-id="{{ $tag->id }}">Delete</button>
+                    </td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <!-- Add Tag Modal -->
