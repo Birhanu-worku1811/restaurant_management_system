@@ -280,7 +280,7 @@
                 </div>
                 <div class="form-group">
                     <label for="remaining">Remaining</label>
-                    <input type="text" id="remaining" name="remaining" disabled>
+                    <input type="text" id="remaining" name="remaining" readonly>
                 </div>
                 <div class="save-button">
                     <button type="submit">Save</button>
