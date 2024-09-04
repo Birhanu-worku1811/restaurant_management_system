@@ -1,5 +1,5 @@
 @php use Illuminate\Support\Facades\DB; @endphp
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -14,19 +14,22 @@
             color: #333;
             background-image: url("{{ asset('images/landing_background.png') }}");
         }
+
         .container {
-            display:  flex;
+            display: flex;
             justify-content: flex-end; /* Change to flex-end to align items to the right */
             background-color: #fff;
             border-radius: 8px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             padding: 20px;
         }
+
         .section {
             flex: 1;
             margin: 0 10px;
             position: relative;
         }
+
         .section:not(:last-child)::after {
             content: '';
             position: absolute;
@@ -36,41 +39,62 @@
             height: 100%;
             background-color: #ddd;
         }
+
         .section h2 {
             text-align: center;
             color: #007BFF;
             /*margin-bottom: 20px;*/
             font-size: 18px;
         }
+
         .waiters-table {
             width: 100%;
             border-collapse: collapse;
             /*margin-bottom: 20px;*/
             cursor: pointer;
         }
+
+        .waiters-table tbody {
+            display: block;
+            max-height: 300px; /* Adjust height as needed */
+            overflow-y: auto;
+        }
+
+        .waiters-table thead, .waiters-table tbody tr {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
         .waiters-table th, .waiters-table td {
             border: 1px solid #ddd;
             /*padding: 12px;*/
             text-align: left;
         }
+
         .waiters-table th {
             background-color: #007BFF;
             color: #fff;
             /*font-weight: bold;*/
         }
+
         .waiters-table td {
             background-color: #f9f9f9;
         }
+
         .waiters-table tr:hover td {
             background-color: #f1f1f1;
         }
+
         .waiters-table tr.selected td {
             background-color: #d1e7ff;
         }
+
         .form-group {
             margin: 7px 0;
             display: flex;
         }
+
         .form-group label {
             flex: 1;
             padding-right: 5px;
@@ -78,6 +102,7 @@
             color: #007BFF;
             /*font-weight: bold;*/
         }
+
         .form-group input {
             flex: 2;
             /*padding: 10px;*/
@@ -86,19 +111,23 @@
             box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
             transition: border-color 0.3s;
         }
+
         .form-group input:focus {
             border-color: #007BFF;
             outline: none;
         }
+
         .totals-group {
             /*margin: 15px 0;*/
         }
+
         .totals-group label {
             display: block;
             /*margin-bottom: 5px;*/
             color: #007BFF;
             /*font-weight: bold;*/
         }
+
         .totals-group input {
             width: 100%;
             /*padding: 10px;*/
@@ -107,19 +136,23 @@
             box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
             transition: border-color 0.3s;
         }
+
         .totals-group input:focus {
             border-color: #007BFF;
             outline: none;
         }
+
         .totals-group input[disabled] {
             background-color: #e9ecef;
             cursor: not-allowed;
         }
+
         .save-button {
             display: flex;
             justify-content: center;
             /*margin-top: 20px;*/
         }
+
         .save-button button {
             padding: 10px 20px;
             font-size: 16px;
@@ -130,37 +163,61 @@
             cursor: pointer;
             transition: background-color 0.3s;
         }
+
         .save-button button:hover {
             background-color: #0056b3;
         }
+
         .error {
             color: red;
             margin-top: 10px;
         }
+
         .today-total {
             text-align: center;
             /*margin-top: 20px;*/
             font-size: 18px;
             color: #28a745;
         }
+
         .orders-table {
             width: 100%;
             border-collapse: collapse;
             /*margin-top: 20px;*/
+            display: block;
+            max-height: 400px; /* Adjust height as needed */
+            overflow-y: auto;
         }
+
+        .orders-table thead, .orders-table tbody {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
         .orders-table th, .orders-table td {
             border: 1px solid #ddd;
             padding: 3px;
             text-align: left;
+            word-wrap: break-word; /* Add this */
+            word-break: break-all; /* Add this */
+            overflow: hidden; /* Add this */
         }
+
+        .orders-table thead {
+            width: calc(100% - 1em);
+        }
+
         .orders-table th {
             background-color: #007BFF;
             color: #fff;
             font-weight: bold;
         }
+
         .orders-table td {
             background-color: #f9f9f9;
         }
+
         .hidden {
             display: none;
         }
@@ -170,6 +227,7 @@
             justify-content: center;
             /*margin-top: 20px;*/
         }
+
         .date-range-filter input {
             margin: 0 10px;
             /*padding: 10px;*/
@@ -177,21 +235,25 @@
             border: 1px solid #ddd;
             box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
         }
+
         .payments-table {
             width: 100%;
             border-collapse: collapse;
             /*margin-top: 20px;*/
         }
+
         .payments-table th, .payments-table td {
             border: 1px solid #ddd;
             /*padding: 12px;*/
             text-align: left;
         }
+
         .payments-table th {
             background-color: #007BFF;
             color: #fff;
             font-weight: bold;
         }
+
         .payments-table td {
             background-color: #f9f9f9;
         }
@@ -201,6 +263,7 @@
             /*padding: 30px;*/
             margin-left: 290px;
         }
+
         .parent {
             display: grid;
             margin-left: 300px;
@@ -246,6 +309,30 @@
                         <td>{{ $waiter->last_name }}</td>
                     </tr>
                 @endforeach
+                @foreach($waiters as $waiter)
+                    <tr data-waiter-id="{{ $waiter->id }}">
+                        <td>{{ $waiter->first_name }}</td>
+                        <td>{{ $waiter->last_name }}</td>
+                    </tr>
+                @endforeach
+                @foreach($waiters as $waiter)
+                    <tr data-waiter-id="{{ $waiter->id }}">
+                        <td>{{ $waiter->first_name }}</td>
+                        <td>{{ $waiter->last_name }}</td>
+                    </tr>
+                @endforeach
+                @foreach($waiters as $waiter)
+                    <tr data-waiter-id="{{ $waiter->id }}">
+                        <td>{{ $waiter->first_name }}</td>
+                        <td>{{ $waiter->last_name }}</td>
+                    </tr>
+                @endforeach
+                @foreach($waiters as $waiter)
+                    <tr data-waiter-id="{{ $waiter->id }}">
+                        <td>{{ $waiter->first_name }}</td>
+                        <td>{{ $waiter->last_name }}</td>
+                    </tr>
+                @endforeach
                 </tbody>
             </table>
         </div>
@@ -257,30 +344,30 @@
             </div>
             <form id="paymentForm" action="{{ route('pay') }}" method="post">
                 @csrf
-                <input type="hidden" id="waiterId" name="waiter_id">
+                <input type="hidden" id="waiterId" name="waiter_id" value="{{ old('waiter_id') }}">
                 <div class="form-group">
                     <label for="date">Date</label>
-                    <input type="date" id="date" name="date" value="{{ now()->toDateString() }}">
+                    <input type="date" id="date" name="date" value="{{ old('date', now()->toDateString()) }}">
                 </div>
                 <div class="form-group">
                     <label for="cash">Cash</label>
-                    <input type="text" id="cash" name="cash">
+                    <input type="text" id="cash" name="cash" value="{{ old('cash') }}">
                 </div>
                 <div class="form-group">
                     <label for="bank">Bank</label>
-                    <input type="text" id="bank" name="bank">
+                    <input type="text" id="bank" name="bank" value="{{ old('bank') }}">
                 </div>
                 <div class="form-group">
                     <label for="returned">Returned</label>
-                    <input type="text" id="returned" name="returned" value="">
+                    <input type="text" id="returned" name="returned" value="{{ old('returned') }}">
                 </div>
                 <div class="form-group">
-                    <label for="outcome">Outcome</label>
-                    <input type="text" id="outcome" name="outcome" value="">
+                    <label for="outcome">Expenses</label>
+                    <input type="text" id="outcome" name="outcome" value="{{ old('outcome') }}">
                 </div>
                 <div class="form-group">
                     <label for="remaining">Remaining</label>
-                    <input type="text" id="remaining" name="remaining" readonly>
+                    <input type="text" id="remaining" name="remaining" value="{{ old('remaining') }}" readonly>
                 </div>
                 <div class="save-button">
                     <button type="submit">Save</button>
@@ -332,7 +419,7 @@
                 <input type="text" id="total-returned" disabled>
             </div>
             <div class="totals-group">
-                <label for="total-outcome">Total Outcome</label>
+                <label for="total-outcome">Total Expenses</label>
                 <input type="text" id="total-outcome" disabled>
             </div>
             <div class="totals-group">
@@ -346,7 +433,6 @@
         </div>
     </div>
 </div>
-
 
 
 <div class="payments-section">
@@ -369,7 +455,7 @@
             <th>Cash</th>
             <th>Bank</th>
             <th>Returned</th>
-            <th>Outcome</th>
+            <th>Expenses</th>
             <th>Remaining</th>
             <th>Actions</th>
         </tr>
@@ -391,8 +477,14 @@
                 <td>{{ $payment->outcome }}</td>
                 <td>{{ $payment->unpaid }}</td>
                 <td>
-                    <button class="btn btn-warning edit-button" data-bs-toggle="modal" data-bs-target="#editTagModal" data-id="{{ $payment->id }}" data-cash="{{ $payment->cash }}" data-bank="{{ $payment->bank }}" data-returned="{{ $payment->returned }}" data-outcome="{{ $payment->outcome }}" data-remaining="{{ $payment->unpaid }}">Edit</button>
-                    <button class="btn btn-danger delete-button" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-id="{{ $payment->id }}">Delete</button>
+                    <button class="btn btn-warning edit-button" data-bs-toggle="modal" data-bs-target="#editTagModal"
+                            data-id="{{ $payment->id }}" data-cash="{{ $payment->cash }}"
+                            data-bank="{{ $payment->bank }}" data-returned="{{ $payment->returned }}"
+                            data-outcome="{{ $payment->outcome }}" data-remaining="{{ $payment->unpaid }}">Edit
+                    </button>
+                    <button class="btn btn-danger delete-button" data-bs-toggle="modal"
+                            data-bs-target="#confirmDeleteModal" data-id="{{ $payment->id }}">Delete
+                    </button>
                 </td>
             </tr>
         @endforeach
@@ -400,7 +492,7 @@
     </table>
 </div>
 
-<!-- Edit Tag Modal -->
+
 <div class="modal fade" id="editTagModal" tabindex="-1" aria-labelledby="editTagModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -441,7 +533,8 @@
 </div>
 
 <!-- Delete Confirmation Modal -->
-<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel"
+     aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -469,6 +562,121 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
 
 <script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const waitersTable = document.getElementById('waitersTable');
+        let selectedRow = null;
+
+        const totals = {
+            cash: document.getElementById('total-cash'),
+            bank: document.getElementById('total-bank'),
+            returned: document.getElementById('total-returned'),
+            outcome: document.getElementById('total-outcome'),
+            remaining: document.getElementById('total-remaining'),
+            allTotal: document.getElementById('all-total')
+        };
+
+        const allPayments = @json($allPayments);
+
+        function calculateAllWaitersTotals() {
+            let totalCash = 0, totalBank = 0, totalReturned = 0, totalOutcome = 0, totalRemaining = 0, allTotal = 0;
+
+            allPayments.forEach(payment => {
+                totalCash += parseFloat(payment.cash) || 0;
+                totalBank += parseFloat(payment.bank) || 0;
+                totalReturned += parseFloat(payment.returned) || 0;
+                totalOutcome += parseFloat(payment.outcome) || 0;
+                totalRemaining += parseFloat(payment.unpaid) || 0;
+            });
+
+            allTotal = totalCash + totalBank + totalReturned + totalOutcome + totalRemaining;
+
+            totals.cash.value = totalCash.toFixed(2);
+            totals.bank.value = totalBank.toFixed(2);
+            totals.returned.value = totalReturned.toFixed(2);
+            totals.outcome.value = totalOutcome.toFixed(2);
+            totals.remaining.value = totalRemaining.toFixed(2);
+            totals.allTotal.value = allTotal.toFixed(2);
+        }
+
+        waitersTable.addEventListener('click', function (event) {
+            const row = event.target.closest('tr');
+            if (!row) return;
+
+            if (selectedRow === row) {
+                selectedRow.classList.remove('selected');
+                selectedRow = null;
+                document.getElementById('waiterId').value = '';
+                document.getElementById('todayTotal').value = 'ETB 0.00';
+                ordersSection.classList.add('hidden');
+                resetPaymentsTable();
+                toggleEditDeleteButtons(true);
+                calculateAllWaitersTotals(); // Recalculate totals when deselecting a waiter
+                return;
+            }
+
+            if (selectedRow) {
+                selectedRow.classList.remove('selected');
+            }
+
+            selectedRow = row;
+            selectedRow.classList.add('selected');
+
+            const waiterId = row.dataset.waiterId;
+            document.getElementById('waiterId').value = waiterId;
+
+            const todayTotal = parseFloat(todayTotals[waiterId]) || 0;
+            document.getElementById('todayTotal').value = `ETB ${todayTotal.toFixed(2)}`;
+
+            filterPaymentsByWaiter(waiterId);
+
+            const payments = paymentsByWaiter[waiterId] || [];
+
+            let totalCash = 0, totalBank = 0, totalReturned = 0, totalOutcome = 0, totalRemaining = 0, allTotal = 0;
+
+            payments.forEach(payment => {
+                totalCash += parseFloat(payment.cash) || 0;
+                totalBank += parseFloat(payment.bank) || 0;
+                totalReturned += parseFloat(payment.returned) || 0;
+                totalOutcome += parseFloat(payment.outcome) || 0;
+                totalRemaining += parseFloat(payment.unpaid) || 0;
+            });
+
+            allTotal = totalCash + totalBank + totalReturned + totalOutcome + totalRemaining;
+
+            totals.cash.value = totalCash.toFixed(2);
+            totals.bank.value = totalBank.toFixed(2);
+            totals.returned.value = totalReturned.toFixed(2);
+            totals.outcome.value = totalOutcome.toFixed(2);
+            totals.remaining.value = totalRemaining.toFixed(2);
+            totals.allTotal.value = allTotal.toFixed(2);
+
+            document.getElementById('returned').value = '';
+
+            updateRemaining(todayTotal);
+
+            const ordersTableBody = document.getElementById('ordersTable').querySelector('tbody');
+            ordersTableBody.innerHTML = '';
+            const orders = ordersByWaiter[waiterId] || [];
+            orders.forEach(order => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                <td>${order.id}</td>
+                <td>${order.item}</td>
+                <td>${order.quantity}</td>
+                <td>${order.price}</td>
+                <td>${(order.quantity * order.price).toFixed(2)}</td>
+            `;
+                ordersTableBody.appendChild(row);
+            });
+
+            ordersSection.classList.remove('hidden');
+            toggleEditDeleteButtons(false);
+        });
+
+        calculateAllWaitersTotals();
+    });
+
     // Search by reference input
     document.getElementById('referenceSearch').addEventListener('input', filterByReference);
 

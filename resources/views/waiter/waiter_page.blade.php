@@ -270,7 +270,7 @@
             @foreach($foodTags as $tag)
                 <span class="tag-filter" onclick="filterItemsByTag('{{ $tag }}', 'food')">{{ $tag }}</span>
             @endforeach
-            <input type="text" placeholder="Search here" oninput="searchItems(this.value, 'food')">
+            <input type="text" placeholder="Search here" oninput="searchItems(this.value, 'food')" onclick="clearSearch(this)">
         </div>
         <div class="items-container" id="food-items-container">
             @foreach($foods as $food)
@@ -400,6 +400,11 @@
 </div>
 
 <script>
+    function clearSearch(input) {
+        input.value = ''; // Clear the search input
+        const category = input.getAttribute('oninput').includes('food') ? 'food' : 'drink'; // Determine category (food/drink)
+        filterItemsByTag('', category); // Restore the filter to show all items
+    }
     // Increment and Decrement Functions
     function increment(button, category) {
         const input = button.previousElementSibling;

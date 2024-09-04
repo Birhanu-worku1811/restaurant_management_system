@@ -14,13 +14,13 @@
         @foreach($recentOrders as $order)
             @php
                 $pendingItems = DB::table('order_details')
-                                  ->join('foods', 'order_details.food_id', '=', 'foods.id')
-                                  ->join('categories', 'foods.category_id', '=', 'categories.id')
-                                  ->where('order_details.order_id', $order->id)
-                                  ->where('order_details.status', 'pending')
-                                  ->where('categories.name', 'food')
-                                  ->select('order_details.*')
-                                  ->get();
+                    ->join('foods', 'order_details.food_id', '=', 'foods.id')
+                    ->join('categories', 'foods.category_id', '=', 'categories.id')
+                    ->where('order_details.order_id', $order->id)
+                    ->where('order_details.status', 'pending')
+                    ->select('order_details.*')
+                    ->get();
+
 
                 // Check if the buttons should be disabled
                 $disableButtons = isset($user);
@@ -46,14 +46,20 @@
                                             <input type="hidden" name="order_id" value="{{ $order->id }}">
                                             <input type="hidden" name="item_id" value="{{ $item->id }}">
                                             <input type="hidden" name="action" value="cancel">
-                                            <button type="submit" class="btn-cancel {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Cancel</button>
+                                            <button type="submit"
+                                                    class="btn-cancel {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>
+                                                Cancel
+                                            </button>
                                         </form>
                                         <form class="action-form" action="{{ route('update-order') }}" method="POST">
                                             @csrf
                                             <input type="hidden" name="order_id" value="{{ $order->id }}">
                                             <input type="hidden" name="item_id" value="{{ $item->id }}">
                                             <input type="hidden" name="action" value="complete">
-                                            <button type="submit" class="btn-complete {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Completed</button>
+                                            <button type="submit"
+                                                    class="btn-complete {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>
+                                                Completed
+                                            </button>
                                         </form>
                                     </td>
                                 </tr>
@@ -66,14 +72,20 @@
                             <input type="hidden" name="order_id" value="{{ $order->id }}">
                             <input type="hidden" name="item_id" value="">
                             <input type="hidden" name="action" value="cancel">
-                            <button type="submit" class="btn-cancel {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Cancel</button>
+                            <button type="submit"
+                                    class="btn-cancel {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>
+                                Cancel
+                            </button>
                         </form>
                         <form class="action-form" action="{{ route('update-order') }}" method="POST">
                             @csrf
                             <input type="hidden" name="order_id" value="{{ $order->id }}">
                             <input type="hidden" name="item_id" value="">
                             <input type="hidden" name="action" value="complete">
-                            <button type="submit" class="btn-complete {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Completed</button>
+                            <button type="submit"
+                                    class="btn-complete {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>
+                                Completed
+                            </button>
                         </form>
                     </td>
                     <td>{{ $waiter->username }}</td>

@@ -34,7 +34,7 @@ Route::post('/add-orders', [OrderController::class, 'store'])->name('add-orders'
 Route::get('/login-page', [LoginController::class, 'loginPage'])->name('login-page');
 Route::post('/login', [LoginController::class, 'login'])->name('login');
 
-Route::get('/chef', [ChefController::class, 'index'])->name('chef');
+Route::get('/chef/{parameter?}', [ChefController::class, 'index'])->name('chef');
 Route::post('/update-order', [OrderController::class, 'update'])->name('update-order');
 
 Route::get('/baresta', [BarestaController::class, 'index'])->name('baresta');
