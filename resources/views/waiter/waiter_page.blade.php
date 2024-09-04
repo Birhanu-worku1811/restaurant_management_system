@@ -19,7 +19,7 @@
     $drinkTags = $drinkTags->unique();
 @endphp
 
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -238,6 +238,9 @@
 
         .modal h2 {
             text-align: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
         }
 
         .modal ul {
@@ -247,6 +250,45 @@
 
         .modal ul li {
             margin-bottom: 10px;
+            padding: 10px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal ul li span {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .modal ul li button {
+            background-color: #ff4d4d;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .modal ul li button:hover {
+            background-color: #ff1a1a;
+        }
+
+        /* Update the close button style */
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: red;
         }
     </style>
 </head>
@@ -255,7 +297,8 @@
     <!-- Food Container -->
     <div class="container">
         <div style="display: flex; align-items: center; justify-content: space-between;">
-            <a href="{{route('waiter')}}" style="text-decoration: none; font-size: 40px; margin-right: 15px; display: flex; align-items: center; background-color: green; color: white">
+            <a href="{{route('waiter')}}"
+               style="text-decoration: none; font-size: 40px; margin-right: 15px; display: flex; align-items: center; background-color: green; color: white">
                 &#8592; <!-- This is the back arrow icon -->
             </a>
             <h1 style="flex: 1; text-align: left; color: green; font-size: 25px;">{{$waiter->username}}</h1>
@@ -270,12 +313,15 @@
             @foreach($foodTags as $tag)
                 <span class="tag-filter" onclick="filterItemsByTag('{{ $tag }}', 'food')">{{ $tag }}</span>
             @endforeach
-            <input type="text" placeholder="Search here" oninput="searchItems(this.value, 'food')" onclick="clearSearch(this)">
+            <input type="text" placeholder="Search here" oninput="searchItems(this.value, 'food')"
+                   onclick="clearSearch(this)">
         </div>
         <div class="items-container" id="food-items-container">
             @foreach($foods as $food)
                 @if($food->category->name == 'food')
-                    <div class="item" data-food-id="{{ $food->id }}" data-tags="{{ $food->tags->pluck('name')->implode(', ') }}" data-name="{{ $food->name }}" data-code="{{ $food->code }}">
+                    <div class="item" data-food-id="{{ $food->id }}"
+                         data-tags="{{ $food->tags->pluck('name')->implode(', ') }}" data-name="{{ $food->name }}"
+                         data-code="{{ $food->code }}">
                         <h3>{{ $food->name }}</h3>
                         <p>Price: {{ $food->price }}</p>
                         <p>Code: {{$food->code}}</p>
@@ -291,7 +337,8 @@
         <div class="add-order">
             <form id="food-order-form" action="/add-orders" method="POST">
                 @csrf
-                <input type="hidden" name="waiter_id" value="{{ $waiter->id }}" required> <!-- Auto-fill the waiter's ID -->
+                <input type="hidden" name="waiter_id" value="{{ $waiter->id }}" required>
+                <!-- Auto-fill the waiter's ID -->
                 <input type="hidden" name="orders" id="food-orders-input">
                 <button type="button" onclick="addOrder('food')">ADD ORDER</button>
             </form>
@@ -301,7 +348,8 @@
     <!-- Drinks Container -->
     <div class="container">
         <div style="display: flex; align-items: center; justify-content: space-between;">
-            <a href="{{route('waiter')}}" style="text-decoration: none; font-size: 40px; margin-right: 15px; display: flex; align-items: center; background-color: green; color: white">
+            <a href="{{route('waiter')}}"
+               style="text-decoration: none; font-size: 40px; margin-right: 15px; display: flex; align-items: center; background-color: green; color: white">
                 &#8592; <!-- This is the back arrow icon -->
             </a>
             <h1 style="flex: 1; text-align: left; color: green; font-size: 25px;">{{$waiter->username}}</h1>
@@ -322,7 +370,9 @@
         <div class="items-container" id="drink-items-container">
             @foreach($foods as $food)
                 @if($food->category->name == 'drink')
-                    <div class="item" data-food-id="{{ $food->id }}" data-tags="{{ $food->tags->pluck('name')->implode(', ') }}" data-name="{{ $food->name }}" data-code="{{ $food->code }}">
+                    <div class="item" data-food-id="{{ $food->id }}"
+                         data-tags="{{ $food->tags->pluck('name')->implode(', ') }}" data-name="{{ $food->name }}"
+                         data-code="{{ $food->code }}">
                         <h3>{{ $food->name }}</h3>
                         <p>Price: {{ $food->price }}</p>
                         <p>Code: {{$food->code}}</p>
@@ -338,7 +388,8 @@
         <div class="add-order">
             <form id="drink-order-form" action="/add-orders" method="POST">
                 @csrf
-                <input type="hidden" name="waiter_id" value="{{ $waiter->id }}" required> <!-- Auto-fill the waiter's ID -->
+                <input type="hidden" name="waiter_id" value="{{ $waiter->id }}" required>
+                <!-- Auto-fill the waiter's ID -->
                 <input type="hidden" name="orders" id="drink-orders-input">
                 <button type="button" onclick="addOrder('drink')">ADD ORDER</button>
             </form>
@@ -405,6 +456,7 @@
         const category = input.getAttribute('oninput').includes('food') ? 'food' : 'drink'; // Determine category (food/drink)
         filterItemsByTag('', category); // Restore the filter to show all items
     }
+
     // Increment and Decrement Functions
     function increment(button, category) {
         const input = button.previousElementSibling;
@@ -526,18 +578,39 @@
         const modalContent = category === 'food' ? document.getElementById('food-modal-content') : document.getElementById('drink-modal-content');
 
         modalContent.innerHTML = '';
+        let hasItems = false;
 
         for (let item of items) {
             const quantity = parseInt(item.getElementsByTagName('input')[0].value);
             if (quantity > 0) {
                 const name = item.getAttribute('data-name');
                 const listItem = document.createElement('li');
-                listItem.textContent = `${name}: ${quantity}`;
+                listItem.innerHTML = `<span>${name}: ${quantity}</span> <button onclick="removeItem('${name}', '${category}')">Remove</button>`;
                 modalContent.appendChild(listItem);
+                hasItems = true;
             }
         }
 
-        modal.style.display = 'block';
+        if (hasItems) {
+            modal.style.display = 'block';
+        } else {
+            modal.style.display = 'none';
+        }
+    }
+
+    // Function to remove item from modal
+    function removeItem(name, category) {
+        const itemsContainer = category === 'food' ? document.getElementById('food-items-container') : document.getElementById('drink-items-container');
+        const items = itemsContainer.getElementsByClassName('item');
+
+        for (let item of items) {
+            if (item.getAttribute('data-name') === name) {
+                item.getElementsByTagName('input')[0].value = 0;
+                break;
+            }
+        }
+
+        updateModal(category);
     }
 </script>
 
