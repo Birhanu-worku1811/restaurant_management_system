@@ -157,6 +157,44 @@
             margin: 0;
             display: inline-block;
         }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .header {
+                justify-content: space-between;
+                padding: 0 10px;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+                left: 0;
+                z-index: 900;
+            }
+
+            .content {
+                margin-left: 0;
+                width: 100%;
+                padding: 10px;
+                margin-top: 0;
+                flex-direction: column;
+            }
+
+            .container {
+                width: 100%;
+                padding: 20px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -221,7 +259,9 @@
                             </td>
                             <td class="action-buttons">
                                 <a href="{{ route('edit-food', $food->id) }}" class="btn btn-edit">Edit</a>
-                                <button type="button" class="btn btn-delete" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-food-id="{{ $food->id }}">DELETE</button>
+                                <button type="button" class="btn btn-delete" data-bs-toggle="modal"
+                                        data-bs-target="#confirmDeleteModal" data-food-id="{{ $food->id }}">DELETE
+                                </button>
                             </td>
                         </tr>
                     @endif
@@ -262,7 +302,9 @@
                             </td>
                             <td class="action-buttons">
                                 <a href="{{ route('edit-food', $food->id) }}" class="btn btn-edit">Edit</a>
-                                <button type="button" class="btn btn-delete" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-food-id="{{ $food->id }}">DELETE</button>
+                                <button type="button" class="btn btn-delete" data-bs-toggle="modal"
+                                        data-bs-target="#confirmDeleteModal" data-food-id="{{ $food->id }}">DELETE
+                                </button>
                             </td>
                         </tr>
                     @endif
@@ -273,7 +315,8 @@
     </div>
 </div>
 <!-- Delete Confirmation Modal -->
-<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel"
+     aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">

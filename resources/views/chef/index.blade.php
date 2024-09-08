@@ -12,7 +12,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kitchen Orders</title>
+    <title>Baresta Orders</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -108,10 +108,6 @@ font-size: 18px; /* Increased font size inside the table container */
 </head>
 <body>
 
-@if(isset($user))
-    @include('admin.utils.sidebar')  <!-- Including the sidebar -->
-@endif
-
 <div class="table-container">
     @include('chef.partials.orders_table')
 </div>
@@ -123,7 +119,7 @@ font-size: 18px; /* Increased font size inside the table container */
             url: '{{ route("chef") }}',
             type: 'GET',
             success: function(data) {
-                // Update the order table with the response data
+                // Update the table-container with the new data
                 $('.table-container').html(data);
             },
             error: function(error) {
@@ -132,7 +128,7 @@ font-size: 18px; /* Increased font size inside the table container */
         });
     }
 
-    // Fetch orders every 10 seconds
+    // Fetch orders every 5 seconds
     setInterval(fetchOrders, 5000);
 
     // Initial fetch

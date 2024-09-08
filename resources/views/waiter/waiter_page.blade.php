@@ -278,6 +278,32 @@
             background-color: #ff1a1a;
         }
 
+        /* Add media queries for responsive design */
+        @media (max-width: 768px) {
+            .modal {
+                width: 100%; /* Full width for mobile view */
+                height: auto; /* Allow height to adjust based on content */
+                top: auto; /* Remove top position */
+                bottom: 0; /* Position at the bottom */
+                left: 0; /* Align to the left */
+                right: 0; /* Align to the right */
+                padding: 10px; /* Adjust padding for mobile view */
+                border-radius: 10px 10px 0 0; /* Rounded top corners */
+            }
+
+            .modal h2 {
+                font-size: 20px; /* Adjust font size for mobile view */
+            }
+
+            .modal ul li {
+                padding: 5px; /* Adjust padding for mobile view */
+            }
+
+            .modal ul li button {
+                padding: 5px; /* Adjust button padding for mobile view */
+            }
+        }
+
         /* Update the close button style */
         .close-btn {
             background: none;

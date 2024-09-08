@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Food</title>
     <style>
+        /* General styles */
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -156,6 +157,36 @@
 
         .form-container button[type="submit"]:hover {
             background-color: #555;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .header {
+                width: 100%;
+                justify-content: space-between;
+                padding: 0 10px;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+                left: 0;
+                z-index: 900;
+            }
+
+            .content {
+                margin-left: 0;
+                width: 100%;
+                padding: 10px;
+                margin-top: 0;
+            }
+
+            .form-container {
+                padding: 20px;
+                width: 100%;
+            }
         }
     </style>
 </head>

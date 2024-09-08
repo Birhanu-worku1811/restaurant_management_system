@@ -34,7 +34,7 @@ Route::post('/add-orders', [OrderController::class, 'store'])->name('add-orders'
 Route::get('/login-page', [LoginController::class, 'loginPage'])->name('login-page');
 Route::post('/login', [LoginController::class, 'login'])->name('login');
 
-Route::get('/chef/{parameter?}', [ChefController::class, 'index'])->name('chef');
+Route::get('/chef', [ChefController::class, 'index'])->name('chef');
 Route::post('/update-order', [OrderController::class, 'update'])->name('update-order');
 
 Route::get('/baresta', [BarestaController::class, 'index'])->name('baresta');
@@ -168,6 +168,8 @@ Route::prefix('admin')->group(function () {
         // Return an error message if something went wrong
         return redirect()->back()->with('error', 'Something went wrong!');
     })->name('change-admin-password')->middleware(AdminMiddleware::class);
+
+    Route::get('/orders/{parameter?}', [ChefController::class, 'index'])->name('view-orders')->middleware(AdminMiddleware::class);
 });
 
 Route::get('/payments/filter', [PaymentController::class, 'filterPayments']);

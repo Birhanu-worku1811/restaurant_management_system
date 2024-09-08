@@ -10,14 +10,14 @@
             font-family: Arial, sans-serif;
             background-color: #f4f4f4;
             margin: 0;
-            /*padding: 20px;*/
             color: #333;
             background-image: url("{{ asset('images/landing_background.png') }}");
         }
 
         .container {
             display: flex;
-            justify-content: flex-end; /* Change to flex-end to align items to the right */
+            flex-direction: column;
+            justify-content: flex-end;
             background-color: #fff;
             border-radius: 8px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -43,69 +43,62 @@
         .section h2 {
             text-align: center;
             color: #007BFF;
-            /*margin-bottom: 20px;*/
             font-size: 18px;
         }
 
-        .waiters-table {
+        .waiters-table, .orders-table, .payments-table {
             width: 100%;
             border-collapse: collapse;
-            /*margin-bottom: 20px;*/
             cursor: pointer;
         }
 
-        .waiters-table tbody {
+        .waiters-table tbody, .orders-table tbody {
             display: block;
-            max-height: 300px; /* Adjust height as needed */
+            max-height: 300px;
             overflow-y: auto;
         }
 
-        .waiters-table thead, .waiters-table tbody tr {
+        .waiters-table thead, .waiters-table tbody tr, .orders-table thead, .orders-table tbody tr {
             display: table;
             width: 100%;
             table-layout: fixed;
         }
 
-        .waiters-table th, .waiters-table td {
+        .waiters-table th, .waiters-table td, .orders-table th, .orders-table td, .payments-table th, .payments-table td {
             border: 1px solid #ddd;
-            /*padding: 12px;*/
             text-align: left;
         }
 
-        .waiters-table th {
+        .waiters-table th, .orders-table th, .payments-table th {
             background-color: #007BFF;
             color: #fff;
-            /*font-weight: bold;*/
         }
 
-        .waiters-table td {
+        .waiters-table td, .orders-table td, .payments-table td {
             background-color: #f9f9f9;
         }
 
-        .waiters-table tr:hover td {
+        .waiters-table tr:hover td, .orders-table tr:hover td {
             background-color: #f1f1f1;
         }
 
-        .waiters-table tr.selected td {
+        .waiters-table tr.selected td, .orders-table tr.selected td {
             background-color: #d1e7ff;
         }
 
         .form-group {
             margin: 7px 0;
             display: flex;
+            flex-direction: column;
         }
 
         .form-group label {
-            flex: 1;
             padding-right: 5px;
             align-self: center;
             color: #007BFF;
-            /*font-weight: bold;*/
         }
 
         .form-group input {
-            flex: 2;
-            /*padding: 10px;*/
             border-radius: 4px;
             border: 1px solid #ddd;
             box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -118,19 +111,16 @@
         }
 
         .totals-group {
-            /*margin: 15px 0;*/
+            margin: 15px 0;
         }
 
         .totals-group label {
             display: block;
-            /*margin-bottom: 5px;*/
             color: #007BFF;
-            /*font-weight: bold;*/
         }
 
         .totals-group input {
             width: 100%;
-            /*padding: 10px;*/
             border-radius: 4px;
             border: 1px solid #ddd;
             box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -150,7 +140,6 @@
         .save-button {
             display: flex;
             justify-content: center;
-            /*margin-top: 20px;*/
         }
 
         .save-button button {
@@ -175,47 +164,8 @@
 
         .today-total {
             text-align: center;
-            /*margin-top: 20px;*/
             font-size: 18px;
             color: #28a745;
-        }
-
-        .orders-table {
-            width: 100%;
-            border-collapse: collapse;
-            /*margin-top: 20px;*/
-            display: block;
-            max-height: 400px; /* Adjust height as needed */
-            overflow-y: auto;
-        }
-
-        .orders-table thead, .orders-table tbody {
-            display: table;
-            width: 100%;
-            table-layout: fixed;
-        }
-
-        .orders-table th, .orders-table td {
-            border: 1px solid #ddd;
-            padding: 3px;
-            text-align: left;
-            word-wrap: break-word; /* Add this */
-            word-break: break-all; /* Add this */
-            overflow: hidden; /* Add this */
-        }
-
-        .orders-table thead {
-            width: calc(100% - 1em);
-        }
-
-        .orders-table th {
-            background-color: #007BFF;
-            color: #fff;
-            font-weight: bold;
-        }
-
-        .orders-table td {
-            background-color: #f9f9f9;
         }
 
         .hidden {
@@ -224,49 +174,27 @@
 
         .date-range-filter {
             display: flex;
-            justify-content: center;
-            /*margin-top: 20px;*/
+            flex-direction: column;
+            align-items: center;
         }
 
         .date-range-filter input {
-            margin: 0 10px;
-            /*padding: 10px;*/
+            margin: 10px 0;
             border-radius: 4px;
             border: 1px solid #ddd;
             box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
         }
 
-        .payments-table {
-            width: 100%;
-            border-collapse: collapse;
-            /*margin-top: 20px;*/
-        }
-
-        .payments-table th, .payments-table td {
-            border: 1px solid #ddd;
-            /*padding: 12px;*/
-            text-align: left;
-        }
-
-        .payments-table th {
-            background-color: #007BFF;
-            color: #fff;
-            font-weight: bold;
-        }
-
-        .payments-table td {
-            background-color: #f9f9f9;
-        }
-
         .payments-section {
             background-color: white;
-            /*padding: 30px;*/
-            margin-left: 290px;
+            padding: 30px;
+            margin-left: 0;
         }
 
         .parent {
-            display: grid;
-            margin-left: 300px;
+            display: flex;
+            flex-direction: column;
+            margin-left: 0;
         }
 
         .modal-header {
@@ -285,6 +213,39 @@
         .modal-footer .btn-danger:hover, .modal-footer .btn-secondary:hover {
             opacity: 0.8;
         }
+
+        @media (min-width: 768px) {
+            .container {
+                flex-direction: row;
+            }
+
+            .date-range-filter {
+                flex-direction: row;
+            }
+
+            .date-range-filter input {
+                margin: 0 10px;
+            }
+
+            .parent {
+                flex-direction: row;
+                margin-left: 300px;
+            }
+
+            .payments-section {
+                margin-left: 290px;
+            }
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        /* Ensure the sidebar is above other elements */
+        .sidebar {
+            z-index: 1000;
+        }
+
     </style>
 </head>
 <body>
@@ -446,50 +407,52 @@
         <input type="date" id="endDate">
         <button id="filterButton">Filter</button>
     </div>
-    <table class="payments-table" id="paymentsTable">
-        <thead>
-        <tr>
-            <th>REF</th>
-            <th>Waiter</th>
-            <th>Date</th>
-            <th>Cash</th>
-            <th>Bank</th>
-            <th>Returned</th>
-            <th>Expenses</th>
-            <th>Remaining</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        @foreach($allPayments as $payment)
-            @php
-                $waiter = DB::table('employees')
-                ->where('id', $payment->waiter_id)
-                ->first();
-            @endphp
+    <div class="table-responsive">
+        <table class="payments-table" id="paymentsTable">
+            <thead>
             <tr>
-                <td>{{ $payment->id }}</td>
-                <td>{{ $waiter->username }}</td>
-                <td>{{ $payment->date }}</td>
-                <td>{{ $payment->cash }}</td>
-                <td>{{ $payment->bank }}</td>
-                <td>{{ $payment->returned }}</td>
-                <td>{{ $payment->outcome }}</td>
-                <td>{{ $payment->unpaid }}</td>
-                <td>
-                    <button class="btn btn-warning edit-button" data-bs-toggle="modal" data-bs-target="#editTagModal"
-                            data-id="{{ $payment->id }}" data-cash="{{ $payment->cash }}"
-                            data-bank="{{ $payment->bank }}" data-returned="{{ $payment->returned }}"
-                            data-outcome="{{ $payment->outcome }}" data-remaining="{{ $payment->unpaid }}">Edit
-                    </button>
-                    <button class="btn btn-danger delete-button" data-bs-toggle="modal"
-                            data-bs-target="#confirmDeleteModal" data-id="{{ $payment->id }}">Delete
-                    </button>
-                </td>
+                <th>REF</th>
+                <th>Waiter</th>
+                <th>Date</th>
+                <th>Cash</th>
+                <th>Bank</th>
+                <th>Returned</th>
+                <th>Expenses</th>
+                <th>Remaining</th>
+                <th>Actions</th>
             </tr>
-        @endforeach
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+            @foreach($allPayments as $payment)
+                @php
+                    $waiter = DB::table('employees')
+                    ->where('id', $payment->waiter_id)
+                    ->first();
+                @endphp
+                <tr>
+                    <td>{{ $payment->id }}</td>
+                    <td>{{ $waiter->username }}</td>
+                    <td>{{ $payment->date }}</td>
+                    <td>{{ $payment->cash }}</td>
+                    <td>{{ $payment->bank }}</td>
+                    <td>{{ $payment->returned }}</td>
+                    <td>{{ $payment->outcome }}</td>
+                    <td>{{ $payment->unpaid }}</td>
+                    <td>
+                        <button class="btn btn-warning edit-button" data-bs-toggle="modal" data-bs-target="#editTagModal"
+                                data-id="{{ $payment->id }}" data-cash="{{ $payment->cash }}"
+                                data-bank="{{ $payment->bank }}" data-returned="{{ $payment->returned }}"
+                                data-outcome="{{ $payment->outcome }}" data-remaining="{{ $payment->unpaid }}">Edit
+                        </button>
+                        <button class="btn btn-danger delete-button" data-bs-toggle="modal"
+                                data-bs-target="#confirmDeleteModal" data-id="{{ $payment->id }}">Delete
+                        </button>
+                    </td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+    </div>
 </div>
 
 
