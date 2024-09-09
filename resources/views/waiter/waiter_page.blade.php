@@ -379,7 +379,6 @@
                 &#8592; <!-- This is the back arrow icon -->
             </a>
             <h1 style="flex: 1; text-align: left; color: green; font-size: 25px;">{{$waiter->username}}</h1>
-            <h1 style="flex: 1; text-align: center;">Foods</h1>
             <div style="flex: 1;"></div>
         </div>
         <h1>Drinks</h1>
