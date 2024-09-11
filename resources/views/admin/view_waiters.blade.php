@@ -11,6 +11,9 @@
             margin: 0;
             display: flex;
             background-image: url("{{ asset('images/landing_background.png') }}");
+            background-size: cover; /* Cover the entire background */
+            background-position: center; /* Center the background */
+            height: 100vh; /* Ensure body takes the full height */
         }
 
         /* Header styles */
@@ -25,6 +28,7 @@
             position: fixed;
             top: 0;
             z-index: 1000;
+            background-color: rgba(34, 34, 34, 0.8); /* Semi-transparent background */
         }
 
         .header .language-switch {
@@ -56,11 +60,12 @@
         .sidebar {
             width: 250px;
             background-color: white;
-            height: 100vh;
+            height: calc(100vh - 50px); /* Adjust for the header */
             padding: 20px;
             position: fixed;
             top: 50px; /* Adjust for the header */
             box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            overflow-y: auto; /* Allow scrolling */
         }
 
         /* Main content styles */
@@ -76,6 +81,7 @@
             padding: 30px;
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
             width: 100%;
+            border-radius: 8px; /* Rounded corners for container */
         }
 
         h2 {
@@ -146,7 +152,9 @@
             margin: 5% auto; /* 15% from the top and centered */
             padding: 20px;
             border: 1px solid #888;
-            width: 20%; /* Could be more or less, depending on screen size */
+            width: 80%; /* Adjust width for responsiveness */
+            max-width: 400px; /* Maximum width */
+            border-radius: 8px; /* Rounded corners for modal */
         }
 
         .close {
@@ -163,14 +171,51 @@
             cursor: pointer;
         }
 
-        /* Responsive adjustments */
+        /* Responsive styles */
         @media (max-width: 768px) {
-            .sidebar {
-                width: 200px; /* Reduce width on smaller screens */
+            .header {
+                justify-content: space-between;
+                padding: 0 10px;
             }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+                left: 0;
+                z-index: 900;
+            }
+
             .content {
-                margin-left: 220px; /* Adjust margin for smaller sidebar */
-                width: calc(100% - 220px);
+                margin-left: 0;
+                width: 100%;
+                padding: 10px;
+                margin-top: 0;
+                flex-direction: column;
+            }
+
+            .container {
+                width: 100%;
+                padding: 20px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            /* Make table container horizontally scrollable */
+            .container {
+                overflow-x: auto;
+            }
+
+            table {
+                width: 100%;
+                min-width: 600px; /* Adjust based on your table's content */
             }
         }
     </style>

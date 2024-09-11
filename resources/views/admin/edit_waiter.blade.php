@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Waiter</title>
     <style>
+        /* General styles */
         body {
             font-family: Arial, sans-serif;
             margin: 0;
@@ -13,9 +14,9 @@
             background-image: url("{{ asset('images/landing_background.png') }}");
         }
 
-        /* Header styles */
+        /* Header adjustments */
         .header {
-            width: calc(100% - 250px); /* Adjust to match sidebar */
+            width: calc(100% - 250px); /* Reduce header width by sidebar width */
             height: 50px;
             color: white;
             display: flex;
@@ -25,7 +26,7 @@
             position: fixed;
             top: 0;
             right: 0;
-            z-index: 1000; /* Ensure it stays on top */
+            z-index: 1000; /* Ensure header is on top */
         }
 
         .header .language-switch {
@@ -53,23 +54,23 @@
             font-weight: bold;
         }
 
-        /* Sidebar styles */
+        /* Sidebar adjustments */
         .sidebar {
             width: 250px;
             background-color: white;
             height: 100vh;
             padding: 20px;
             position: fixed;
-            top: 50px; /* Adjust for the header */
+            top: 50px; /* Push sidebar down to avoid covering the header */
             left: 0;
-            z-index: 900; /* Below the header */
+            z-index: 900; /* Ensure sidebar is below the header */
         }
 
-        /* Main content styles */
+        /* Main content adjustments */
         .content {
             margin-left: 270px; /* Adjust margin to accommodate the sidebar */
             padding: 20px;
-            width: calc(100% - 270px); /* Ensure content doesn't overflow */
+            width: calc(100% - 270px); /* Ensure form container doesn't overflow */
             display: flex;
             justify-content: center;
             align-items: center;
@@ -83,7 +84,7 @@
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             text-align: center;
             width: 100%;
-            max-width: 1500px; /* Max width for the form */
+            max-width: 1500px; /* Set a max-width for the form */
         }
 
         .form-container h2 {
@@ -103,8 +104,8 @@
         .form-container input[type="number"],
         .form-container select {
             width: 100%;
-            padding: 8px;
-            margin-bottom: 5px; /* Space for error messages */
+            padding: 10px;
+            margin-bottom: 10px;
             border: 1px solid #ccc;
             border-radius: 4px;
             box-sizing: border-box;
@@ -113,8 +114,8 @@
         .form-container .error {
             color: red;
             font-size: 12px;
-            margin-bottom: 10px; /* Space between error message and next field */
-            text-align: left; /* Align error messages to the left */
+            margin-bottom: 10px;
+            text-align: left;
         }
 
         .form-container button[type="submit"] {
@@ -125,11 +126,41 @@
             border: none;
             border-radius: 4px;
             cursor: pointer;
-            margin-top: 10px; /* Space above the button */
+            margin-top: 10px;
         }
 
         .form-container button[type="submit"]:hover {
             background-color: #555;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .header {
+                width: 100%;
+                justify-content: space-between;
+                padding: 0 10px;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+                left: 0;
+                z-index: 900;
+            }
+
+            .content {
+                margin-left: 0;
+                width: 100%;
+                padding: 10px;
+                margin-top: 0;
+            }
+
+            .form-container {
+                padding: 20px;
+                width: 100%;
+            }
         }
     </style>
 </head>

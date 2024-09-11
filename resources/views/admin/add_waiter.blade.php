@@ -83,7 +83,8 @@
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             text-align: left; /* Align text to the left */
             width: 100%;
-            max-width: 1500px; /* Set a max-width for the form */
+            max-width: 600px; /* Set a max-width for the form */
+            margin: auto; /* Center the form container */
         }
 
         .form-container h2 {
@@ -131,6 +132,48 @@
 
         .form-container button[type="submit"]:hover {
             background-color: #555;
+        }
+
+        /* Media queries for responsiveness */
+        @media (max-width: 768px) {
+            .header {
+                width: 100%; /* Full width for the header on small screens */
+                justify-content: center;
+            }
+
+            .sidebar {
+                width: 100%; /* Full width for the sidebar on small screens */
+                position: static; /* Make sidebar static on small screens */
+                height: auto; /* Allow height to adjust based on content */
+            }
+
+            .content {
+                margin-left: 0; /* Remove sidebar margin */
+                width: 100%; /* Full width for content */
+                padding: 10px; /* Reduce padding */
+            }
+
+            .form-container {
+                padding: 20px; /* Reduce padding for form */
+            }
+        }
+
+        @media (max-width: 500px) {
+            .form-container h2 {
+                font-size: 20px; /* Decrease font size for heading */
+            }
+
+            .form-container label,
+            .form-container input[type="text"],
+            .form-container input[type="number"],
+            .form-container select {
+                font-size: 14px; /* Decrease font size for inputs and labels */
+            }
+
+            .form-container button[type="submit"] {
+                padding: 8px; /* Decrease button padding */
+                font-size: 14px; /* Decrease button font size */
+            }
         }
     </style>
 </head>

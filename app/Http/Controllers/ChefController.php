@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 class ChefController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, $admin = false)
     {
         $recentOrders = Order::where('status', 'pending')
             ->orderBy('created_at', 'desc')
@@ -17,6 +17,10 @@ class ChefController extends Controller
         // Check if the request is an AJAX call
         if ($request->ajax()) {
             return view('chef.partials.orders_table', compact('recentOrders'))->render();
+        }
+
+        if ($admin){
+            return view('admin.orders.index', compact('recentOrders'));
         }
 
         return view('chef.index', compact('recentOrders'));

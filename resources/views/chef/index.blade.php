@@ -12,7 +12,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kitchen Orders</title>
+    <title>Baresta Orders</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -25,6 +25,7 @@
             height: 100vh;
             background-image: url("{{ asset('images/landing_background.png') }}");
             overflow: hidden;
+            font-size: 16px; /* Increased base font size */
         }
 
         .table-container {
@@ -36,45 +37,52 @@
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             border-radius: 10px;
             @if(session('user_id'))
-                margin-left: 135px; /* Add margin to avoid overlap with sidebar */
-        @endif
-}
+margin-left: 135px; /* Add margin to avoid overlap with sidebar */
+            @endif
+font-size: 18px; /* Increased font size inside the table container */
+        }
 
         .order-table {
             width: 100%;
             border-collapse: collapse;
+            font-size: 18px; /* Increased font size for the order table */
         }
 
         .order-table th, .order-table td {
             border: 1px solid #ddd;
-            padding: 4px;
+            padding: 8px; /* Increased padding for better readability */
             text-align: left;
+            font-size: 18px; /* Increased font size for table cells */
         }
 
         .order-table th {
             background-color: #f2f2f2;
             text-align: center;
+            font-size: 20px; /* Increased font size for table headers */
         }
 
         .item-table {
             width: 100%;
             border-collapse: collapse;
+            font-size: 18px; /* Increased font size for the item table */
         }
 
         .item-table th, .item-table td {
-            padding: 5px;
+            padding: 8px; /* Increased padding for better readability */
             border: 1px solid #ddd;
             text-align: center;
+            font-size: 18px; /* Increased font size for table cells */
         }
 
         .btn-cancel, .btn-complete {
             background-color: #e74c3c;
             color: white;
             border: none;
-            padding: 5px 10px;
+            padding: 10px 15px; /* Increased padding for buttons */
             cursor: pointer;
             border-radius: 5px;
             margin-right: 5px;
+            font-size: 16px; /* Increased font size for buttons */
         }
 
         .btn-complete {
@@ -88,19 +96,17 @@
         }
 
         .item-row td {
-            padding: 5px 0;
+            padding: 8px 0; /* Increased padding for item rows */
+            font-size: 25px; /* Increased font size for item rows */
         }
 
         .action-form {
             display: inline-block;
+            font-size: 18px; /* Increased font size for action forms */
         }
     </style>
 </head>
 <body>
-
-@if(isset($user))
-    @include('admin.utils.sidebar')  <!-- Including the sidebar -->
-@endif
 
 <div class="table-container">
     @include('chef.partials.orders_table')
@@ -113,7 +119,7 @@
             url: '{{ route("chef") }}',
             type: 'GET',
             success: function(data) {
-                // Update the order table with the response data
+                // Update the table-container with the new data
                 $('.table-container').html(data);
             },
             error: function(error) {
@@ -122,7 +128,7 @@
         });
     }
 
-    // Fetch orders every 10 seconds
+    // Fetch orders every 5 seconds
     setInterval(fetchOrders, 5000);
 
     // Initial fetch

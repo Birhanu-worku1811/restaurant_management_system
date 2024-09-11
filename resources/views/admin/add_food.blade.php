@@ -17,7 +17,6 @@
         .header {
             width: calc(100% - 250px); /* Reduce header width by sidebar width */
             height: 50px;
-            /*background-color: #0d1117;*/
             color: white;
             display: flex;
             justify-content: flex-end;
@@ -158,6 +157,42 @@
 
         .form-container button[type="submit"]:hover {
             background-color: #555;
+        }
+
+        /* Media Queries for responsiveness */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative; /* Change to relative to stack it above content */
+                top: 0; /* Reset position */
+            }
+
+            .header {
+                width: 100%; /* Make header full width */
+                padding: 0 10px; /* Reduce padding */
+            }
+
+            .content {
+                margin-left: 0; /* Remove margin for mobile */
+                width: 100%; /* Full width */
+                height: auto; /* Allow height to adjust based on content */
+                margin-top: 50px; /* Keep margin for header */
+            }
+
+            .form-container {
+                padding: 20px; /* Reduce padding for mobile */
+            }
+
+            .form-container h2 {
+                font-size: 24px; /* Reduce font size for mobile */
+            }
+
+            .form-container label,
+            .form-container input,
+            .form-container button {
+                font-size: 16px; /* Smaller font size for mobile */
+            }
         }
     </style>
 </head>

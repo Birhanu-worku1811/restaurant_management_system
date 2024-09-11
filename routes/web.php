@@ -168,6 +168,8 @@ Route::prefix('admin')->group(function () {
         // Return an error message if something went wrong
         return redirect()->back()->with('error', 'Something went wrong!');
     })->name('change-admin-password')->middleware(AdminMiddleware::class);
+
+    Route::get('/orders/{parameter?}', [ChefController::class, 'index'])->name('view-orders')->middleware(AdminMiddleware::class);
 });
 
 Route::get('/payments/filter', [PaymentController::class, 'filterPayments']);

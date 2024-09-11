@@ -7,6 +7,7 @@
     <title>Admin Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
+        /* General styles */
         body {
             margin: 0;
             padding: 0;
@@ -16,9 +17,67 @@
             background-size: cover;
         }
 
-        .content {
-            margin-left: 270px; /* Offset to leave space for the sidebar */
+        /* Header adjustments */
+        .header {
+            width: calc(100% - 250px); /* Reduce header width by sidebar width */
+            height: 50px;
+            color: white;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 20px;
+            position: fixed;
+            top: 0;
+            right: 0;
+            z-index: 1000; /* Ensure header is on top */
+        }
+
+        .header .language-switch {
+            margin-right: 20px;
+        }
+
+        .header .language-switch span {
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .header .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .header .user-info img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .header .user-info span {
+            font-weight: bold;
+        }
+
+        /* Sidebar adjustments */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            height: 100vh;
             padding: 20px;
+            position: fixed;
+            top: 50px; /* Push sidebar down to avoid covering the header */
+            left: 0;
+            z-index: 900; /* Ensure sidebar is below the header */
+        }
+
+        /* Main content adjustments */
+        .content {
+            margin-left: 270px; /* Adjust margin to accommodate the sidebar */
+            padding: 20px;
+            width: calc(100% - 270px); /* Ensure content doesn't overflow */
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 50px; /* Add margin to avoid header overlap */
         }
 
         .content .card {
@@ -26,6 +85,7 @@
             border: none;
             border-radius: 10px;
             margin-bottom: 20px;
+            padding: 20px;
         }
 
         .content h1 {
@@ -58,6 +118,39 @@
         .card h2 {
             font-size: 1.5rem; /* Decrease font size for totals */
         }
+
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .header {
+                width: 100%;
+                justify-content: space-between;
+                padding: 0 10px;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+                left: 0;
+                z-index: 900;
+            }
+
+            .content {
+                margin-left: 0;
+                width: 100%;
+                padding: 10px;
+                margin-top: 0;
+            }
+
+            .content .card {
+                padding: 10px;
+            }
+
+            .chart-container {
+                padding: 10px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -65,7 +158,7 @@
 @include('admin.utils.sidebar')
 
 <div class="content">
-    <h1 style="color: white">Analytics</h1>
+    <h1 style="color: white; text-align: center">Analytics</h1>
 
     <!-- Top Row Cards -->
     <div class="row">
