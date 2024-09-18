@@ -17,8 +17,18 @@ return new class extends Migration
             $table->foreign('waiter_id')->references('id')->on('employees');
             $table->decimal('cash');
             $table->decimal('bank');
+            $table->decimal('outcome');
             $table->decimal('unpaid');
+            $table->decimal('returned');
+            $table->date('date');
             $table->timestamps();
+
+
+            // Drop the existing foreign key constraint
+            $table->dropForeign(['waiter_id']);
+
+            // Add the new foreign key constraint with onDelete cascade
+            $table->foreign('waiter_id')->references('id')->on('employees')->onDelete('cascade');
         });
     }
 

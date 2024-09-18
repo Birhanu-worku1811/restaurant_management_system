@@ -17,7 +17,9 @@ return new class extends Migration
             $table->unsignedBigInteger('waiter_id');
             $table->foreign('waiter_id')->references('id')->on('employees')->onDelete('cascade');
             $table->decimal('total_price');
+            $table->unsignedInteger('total_items');
             $table->enum('status', ['pending', 'completed', 'cancelled'])->default('pending');
+            $table->enum('payment_status', ['pending', 'paid'])->default('pending');
             $table->timestamps();
         });
     }

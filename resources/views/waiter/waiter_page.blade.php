@@ -295,12 +295,32 @@
                 font-size: 20px; /* Adjust font size for mobile view */
             }
 
+            .modal ul {
+                max-height: 100px; /* Adjust this height as needed */
+                overflow-y: auto;
+            }
+
             .modal ul li {
                 padding: 5px; /* Adjust padding for mobile view */
             }
 
             .modal ul li button {
                 padding: 5px; /* Adjust button padding for mobile view */
+            }
+
+            .container {
+                background-color: white;
+                padding: 5px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                width: 49.5%;
+                height: 70%;
+                display: flex;
+                flex-direction: column;
+                box-sizing: border-box;
+            }
+
+            .table-container{
+                margin-top: -170px;
             }
         }
 
@@ -444,6 +464,7 @@
             <th>REF</th>
             <th>Time</th>
             <th>Details</th>
+            <th>Total Price(ETB)</th> <!-- New column header -->
         </tr>
         </thead>
         <tbody>
@@ -453,6 +474,10 @@
                 $order_details = DB::table('order_details')->where('order_id', $order->id)->get();
                 $allPending = $order_details->every(function ($detail) {
                     return $detail->status == 'pending';
+                });
+                $totalPrice = $order_details->sum(function ($detail) {
+                    $food = Food::find($detail->food_id);
+                    return $detail->quantity * $food->price;
                 });
             @endphp
 
@@ -464,10 +489,11 @@
                         @foreach($order_details as $item)
                             @php
                                 $food = Food::find($item->food_id);
-                                echo $item->quantity, ' ', $food->name, ', '
+                                echo $item->quantity, ' ', $food->name, ', ';
                             @endphp
                         @endforeach
                     </td>
+                    <td>{{ $totalPrice }}</td> <!-- New column value -->
                 </tr>
             @endif
         @endforeach

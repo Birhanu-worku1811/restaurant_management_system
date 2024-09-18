@@ -78,6 +78,47 @@
             background-color: #f9f9f9;
         }
 
+        .orders-table {
+            width: 100%; /* Ensure the table takes the full width */
+            border-collapse: collapse; /* Ensure borders are collapsed for a cleaner look */
+            table-layout: auto; /* Allow columns to size based on content */
+        }
+
+        .orders-table th, .orders-table td {
+            border: 1px solid #ddd; /* Standardize the borders */
+            text-align: left;
+            padding: 8px; /* Add padding for readability */
+            white-space: nowrap; /* Prevent text wrapping */
+            overflow: hidden; /* Prevent overflow from distorting the layout */
+            text-overflow: ellipsis; /* Truncate overflowing text */
+        }
+
+        .orders-table thead, .orders-table tbody {
+            display: table-header-group; /* Let the thead stay in the flow of the table */
+        }
+
+        .orders-table tbody {
+            max-height: 300px; /* Restrict the height of the tbody to allow scrolling */
+            overflow-y: auto; /* Enable vertical scrolling for the tbody */
+        }
+
+        .orders-table tbody tr {
+            display: table-row; /* Ensure tbody rows remain within the table's layout */
+        }
+
+        .orders-table th {
+            background-color: #007BFF; /* Ensure header cells have a clear background */
+            color: white;
+            position: sticky; /* Make the header sticky when scrolling */
+            top: 0;
+            z-index: 2; /* Ensure the header stays on top */
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto; /* Ensure responsiveness on smaller screens */
+        }
+
         .waiters-table tr:hover td, .orders-table tr:hover td {
             background-color: #f1f1f1;
         }
@@ -363,6 +404,11 @@
                 <tbody>
                 <!-- Orders will be populated here by JavaScript -->
                 </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="4">Total Amount for Today</td>
+                    <td id="ordersTotal">ETB </td>
+                </tfoot>
             </table>
         </div>
         <div class="section">
@@ -699,36 +745,176 @@
     });
 
     document.addEventListener('DOMContentLoaded', function () {
-        const editButtons = document.querySelectorAll('.edit-button');
-        const editForm = document.getElementById('editForm');
-        const paymentIdInput = document.getElementById('paymentId');
-        const editCashInput = document.getElementById('editCash');
-        const editBankInput = document.getElementById('editBank');
-        const editReturnedInput = document.getElementById('editReturned');
-        const editOutcomeInput = document.getElementById('editOutcome');
-        const editRemainingInput = document.getElementById('editRemaining');
+        const waitersTable = document.getElementById('waitersTable');
+        let selectedRow = null;
 
-        editButtons.forEach(button => {
-            button.addEventListener('click', function () {
-                const paymentId = button.getAttribute('data-id');
-                const cash = button.getAttribute('data-cash');
-                const bank = button.getAttribute('data-bank');
-                const returned = button.getAttribute('data-returned');
-                const outcome = button.getAttribute('data-outcome');
-                const remaining = button.getAttribute('data-remaining');
+        const totals = {
+            cash: document.getElementById('total-cash'),
+            bank: document.getElementById('total-bank'),
+            returned: document.getElementById('total-returned'),
+            outcome: document.getElementById('total-outcome'),
+            remaining: document.getElementById('total-remaining'),
+            allTotal: document.getElementById('all-total')
+        };
 
-                // Set the action for the form to the update route
-                editForm.action = `/update-payment/${paymentId}`;
+        const ordersSection = document.getElementById('ordersSection');
+        const ordersTotalElement = document.getElementById('ordersTotal');
 
-                // Populate the inputs in the modal
-                paymentIdInput.value = paymentId;
-                editCashInput.value = cash;
-                editBankInput.value = bank;
-                editReturnedInput.value = returned;
-                editOutcomeInput.value = outcome;
-                editRemainingInput.value = remaining;
+        const todayTotals = @json($todayTotals);
+        const paymentsByWaiter = @json($paymentsByWaiter);
+        const ordersByWaiter = @json($ordersByWaiter);
+        const allPayments = @json($allPayments);
+        const waiters = @json($waiters);
+
+        waitersTable.addEventListener('click', function (event) {
+            const row = event.target.closest('tr');
+            if (!row) return;
+
+            if (selectedRow === row) {
+                selectedRow.classList.remove('selected');
+                selectedRow = null;
+                document.getElementById('waiterId').value = '';
+                document.getElementById('todayTotal').value = 'ETB 0.00';
+                ordersSection.classList.add('hidden');
+                resetPaymentsTable();
+                toggleEditDeleteButtons(true);
+                return;
+            }
+
+            if (selectedRow) {
+                selectedRow.classList.remove('selected');
+            }
+
+            selectedRow = row;
+            selectedRow.classList.add('selected');
+
+            const waiterId = row.dataset.waiterId;
+            document.getElementById('waiterId').value = waiterId;
+
+            const todayTotal = parseFloat(todayTotals[waiterId]) || 0;
+            document.getElementById('todayTotal').value = `ETB ${todayTotal.toFixed(2)}`;
+
+            filterPaymentsByWaiter(waiterId);
+
+            const payments = paymentsByWaiter[waiterId] || [];
+
+            let totalCash = 0, totalBank = 0, totalReturned = 0, totalOutcome = 0, totalRemaining = 0, allTotal = 0;
+
+            payments.forEach(payment => {
+                totalCash += parseFloat(payment.cash) || 0;
+                totalBank += parseFloat(payment.bank) || 0;
+                totalReturned += parseFloat(payment.returned) || 0;
+                totalOutcome += parseFloat(payment.outcome) || 0;
+                totalRemaining += parseFloat(payment.unpaid) || 0;
             });
+
+            allTotal = totalCash + totalBank + totalReturned + totalOutcome + totalRemaining;
+
+            totals.cash.value = totalCash.toFixed(2);
+            totals.bank.value = totalBank.toFixed(2);
+            totals.returned.value = totalReturned.toFixed(2);
+            totals.outcome.value = totalOutcome.toFixed(2);
+            totals.remaining.value = totalRemaining.toFixed(2);
+            totals.allTotal.value = allTotal.toFixed(2);
+
+            document.getElementById('returned').value = '';
+
+            updateRemaining(todayTotal);
+
+            const ordersTableBody = document.getElementById('ordersTable').querySelector('tbody');
+            ordersTableBody.innerHTML = '';
+            const orders = ordersByWaiter[waiterId] || [];
+            let ordersTotal = 0;
+            orders.forEach(order => {
+                const row = document.createElement('tr');
+                const orderTotal = order.quantity * order.price;
+                ordersTotal += orderTotal;
+                row.innerHTML = `
+                <td>${order.id}</td>
+                <td>${order.item}</td>
+                <td>${order.quantity}</td>
+                <td>${order.price}</td>
+                <td>${orderTotal.toFixed(2)}</td>
+            `;
+                ordersTableBody.appendChild(row);
+            });
+
+            ordersTotalElement.textContent = `ETB ${ordersTotal.toFixed(2)}`;
+            ordersSection.classList.remove('hidden');
+            toggleEditDeleteButtons(false);
         });
+
+        function toggleEditDeleteButtons(show) {
+            const editButtons = document.querySelectorAll('.edit-button');
+            const deleteButtons = document.querySelectorAll('.delete-button');
+            editButtons.forEach(button => {
+                button.style.display = show ? 'inline-block' : 'none';
+            });
+            deleteButtons.forEach(button => {
+                button.style.display = show ? 'inline-block' : 'none';
+            });
+        }
+
+        function resetPaymentsTable() {
+            const paymentsTableBody = document.getElementById('paymentsTable').querySelector('tbody');
+            paymentsTableBody.innerHTML = '';
+            allPayments.forEach(payment => {
+                const waiter = waiters.find(w => w.id == payment.waiter_id);
+                const waiterName = `${waiter.first_name} ${waiter.last_name}`;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                <td>${payment.id}</td>
+                <td>${waiterName}</td>
+                <td>${payment.date}</td>
+                <td>${payment.cash}</td>
+                <td>${payment.bank}</td>
+                <td>${payment.returned}</td>
+                <td>${payment.outcome}</td>
+                <td>${payment.unpaid}</td>
+                <td>
+                    <button class="btn btn-warning edit-button" data-bs-toggle="modal" data-bs-target="#editTagModal" data-id="${payment.id}" data-cash="${payment.cash}" data-bank="${payment.bank}" data-returned="${payment.returned}" data-outcome="${payment.outcome}" data-remaining="${payment.unpaid}">Edit</button>
+                    <button class="btn btn-danger delete-button" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-id="${payment.id}">Delete</button>
+                </td>
+            `;
+                paymentsTableBody.appendChild(row);
+            });
+        }
+
+        function filterPaymentsByWaiter(waiterId) {
+            const paymentsTableBody = document.getElementById('paymentsTable').querySelector('tbody');
+            paymentsTableBody.innerHTML = '';
+            const filteredPayments = allPayments.filter(payment => payment.waiter_id == waiterId);
+            filteredPayments.forEach(payment => {
+                const waiter = waiters.find(w => w.id == waiterId);
+                const waiterName = `${waiter.first_name} ${waiter.last_name}`;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                <td>${payment.id}</td>
+                <td>${waiterName}</td>
+                <td>${payment.date}</td>
+                <td>${payment.cash}</td>
+                <td>${payment.bank}</td>
+                <td>${payment.returned}</td>
+                <td>${payment.outcome}</td>
+                <td>${payment.unpaid}</td>
+                <td>
+                    <button class="btn btn-warning edit-button" data-bs-toggle="modal" data-bs-target="#editTagModal" data-id="${payment.id}" data-cash="${payment.cash}" data-bank="${payment.bank}" data-returned="${payment.returned}" data-outcome="${payment.outcome}" data-remaining="${payment.unpaid}">Edit</button>
+                    <button class="btn btn-danger delete-button" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-id="${payment.id}">Delete</button>
+                </td>
+            `;
+                paymentsTableBody.appendChild(row);
+            });
+        }
+
+        function updateRemaining(todayTotal) {
+            const cash = parseFloat(document.getElementById('cash').value) || 0;
+            const bank = parseFloat(document.getElementById('bank').value) || 0;
+            const returned = parseFloat(document.getElementById('returned').value) || 0;
+            const outcome = parseFloat(document.getElementById('outcome').value) || 0;
+            const totalReceived = cash + bank + returned;
+            const remaining = todayTotal - (totalReceived + outcome);
+            document.getElementById('remaining').value = remaining.toFixed(2);
+        }
     });
 
     document.addEventListener('DOMContentLoaded', function () {
