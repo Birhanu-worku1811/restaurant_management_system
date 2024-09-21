@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('first_name')->nullable()->after('role');
             $table->string('last_name')->nullable()->after('role');
             $table->renameColumn('name', 'username');
-            $table->string('password')->nullable()->after('role');
+            $table->string('password')->default("123456")->after('role');
         });
     }
 
