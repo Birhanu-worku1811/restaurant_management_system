@@ -20,6 +20,7 @@ return new class extends Migration
             $table->decimal('price');
             $table->unsignedInteger('quantity');
             $table->time('time');
+            $table->enum('status', ['pending', 'completed', 'cancelled'])->default('pending');
             $table->timestamps();
         });
     }

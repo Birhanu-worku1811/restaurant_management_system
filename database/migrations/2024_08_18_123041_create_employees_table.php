@@ -13,12 +13,16 @@ return new class extends Migration
     {
         Schema::create('employees', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('username');
             $table->string('contact')->unique();
             $table->enum('gender', ['male', 'female'])->nullable();
+            $table->integer('age');
             $table->date('hired_date');
             $table->decimal('salary')->nullable();
             $table->enum('role', ['waiter', 'baresta', 'chef']);
+            $table->string('first_name')->nullable();
+            $table->string('last_name')->nullable();
+            $table->string('password')->nullable();
             $table->timestamps();
         });
     }
