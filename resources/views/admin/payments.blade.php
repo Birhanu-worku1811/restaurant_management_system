@@ -403,8 +403,8 @@
                 </tbody>
                 <tfoot>
                 <tr>
-                    <td colspan="4">Total Amount for Today</td>
-                    <td id="ordersTotal">ETB </td>
+                    <td colspan="4">Total Amount for Today ETB</td>
+                    <td id="ordersTotal"> </td>
                 </tfoot>
             </table>
         </div>
@@ -789,7 +789,7 @@
             document.getElementById('waiterId').value = waiterId;
 
             const todayTotal = parseFloat(todayTotals[waiterId]) || 0;
-            document.getElementById('todayTotal').value = `ETB ${todayTotal.toFixed(2)}`;
+            document.getElementById('todayTotal').value = ` ${todayTotal.toFixed(2)}`;
 
             filterPaymentsByWaiter(waiterId);
 
@@ -836,7 +836,7 @@
                 ordersTableBody.appendChild(row);
             });
 
-            ordersTotalElement.textContent = `ETB ${ordersTotal.toFixed(2)}`;
+            ordersTotalElement.textContent = ` ${ordersTotal.toFixed(2)}`;
             ordersSection.classList.remove('hidden');
             toggleEditDeleteButtons(false);
         });
