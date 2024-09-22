@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Food;
 use App\Models\Order;
 use App\Models\Waiter;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -36,6 +37,7 @@ class WaiterController extends Controller
             ->first();
         $recentOrders = Order::orderBy('created_at', 'desc')
             ->where('waiter_id', $id)
+            ->whereDate('created_at', Carbon::today())
             ->take(10)->get();
         return view('waiter.waiter_page', [
             'foods' => $foods,
