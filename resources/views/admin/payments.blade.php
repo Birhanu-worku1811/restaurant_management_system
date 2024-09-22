@@ -16,12 +16,16 @@
 
         .container {
             display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
+            flex-direction: row;
+            justify-content: flex-start;
             background-color: #fff;
             border-radius: 8px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             padding: 20px;
+            width: auto; /* Allow the container to expand */
+            min-width: 1000px; /* Set a minimum width for the container */
+            box-sizing: border-box;
+            overflow-x: auto; /* Allow horizontal scrolling if needed */
         }
 
         .section {
@@ -52,21 +56,32 @@
             cursor: pointer;
         }
 
+        .waiters-table {
+            width: 20%; /* Percentage-based width for flexibility */
+            min-width: 200px; /* Minimum width for the waiters' table */
+            table-layout: fixed;
+        }
+
         .waiters-table tbody, .orders-table tbody {
             display: block;
             max-height: 300px;
             overflow-y: auto;
         }
 
-        .waiters-table thead, .waiters-table tbody tr, .orders-table thead, .orders-table tbody tr {
+        .waiters-table thead, .waiters-table tbody tr,
+        .orders-table thead, .orders-table tbody tr {
             display: table;
             width: 100%;
             table-layout: fixed;
         }
 
-        .waiters-table th, .waiters-table td, .orders-table th, .orders-table td, .payments-table th, .payments-table td {
+        .waiters-table th, .waiters-table td,
+        .orders-table th, .orders-table td,
+        .payments-table th, .payments-table td {
             border: 1px solid #ddd;
             text-align: left;
+            padding: 8px;
+            white-space: nowrap;
         }
 
         .waiters-table th, .orders-table th, .payments-table th {
@@ -79,31 +94,26 @@
         }
 
         .orders-table {
-            width: 100%;
+            width: 45%; /* Flexible width for the orders table */
+            min-width: 350px; /* Minimum width for the orders table */
             border-collapse: collapse;
-            table-layout: fixed;
+            table-layout: auto;
         }
 
         .orders-table th, .orders-table td {
             border: 1px solid #ddd;
             text-align: left;
             padding: 8px;
-            min-width: 100px; /* Adjust the value as needed */
-            white-space: nowrap; /* Prevent text from wrapping */
-            overflow: hidden; /* Hide overflow text */
-            /*text-overflow: ellipsis; !* Add ellipsis for overflow text *!*/
-        }
-
-        .orders-table .item-name {
-            white-space: nowrap; /* Prevent text from wrapping */
-            overflow: hidden; /* Hide overflow text */
-            text-overflow: ellipsis; /* Add ellipsis for overflow text */
+            min-width: 100px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .orders-table thead, .orders-table tbody, .orders-table tfoot {
             display: table;
             width: 100%;
-            table-layout: fixed;
+            table-layout: auto;
         }
 
         .orders-table tbody {
@@ -185,6 +195,13 @@
         .totals-group input[disabled] {
             background-color: #e9ecef;
             cursor: not-allowed;
+        }
+
+        .totals-section {
+            width: 15%; /* Percentage-based width for the totals section */
+            min-width: 200px; /* Minimum width for the totals section */
+            padding-left: 10px;
+            box-sizing: border-box;
         }
 
         .save-button {
@@ -296,19 +313,20 @@
             z-index: 1000;
         }
 
-        /* Add this CSS to make the orders table scrollable after 10 rows */
+        /* Make the orders table scrollable after 10 rows */
         .orders-table tbody {
             display: block;
-            max-height: 280px; /* Assuming each row is approximately 40px in height */
+            max-height: 280px;
             overflow-y: auto;
         }
 
         .orders-table thead, .orders-table tbody tr, .orders-table tfoot {
             display: table;
             width: 100%;
-            table-layout: fixed;
+            table-layout: auto;
         }
     </style>
+
 </head>
 <body>
 @include('admin.utils.header')
