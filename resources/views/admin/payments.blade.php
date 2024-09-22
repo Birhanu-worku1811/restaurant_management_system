@@ -79,44 +79,41 @@
         }
 
         .orders-table {
-            width: 100%; /* Ensure the table takes the full width */
-            border-collapse: collapse; /* Ensure borders are collapsed for a cleaner look */
-            table-layout: auto; /* Allow columns to size based on content */
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
         }
 
         .orders-table th, .orders-table td {
-            border: 1px solid #ddd; /* Standardize the borders */
+            border: 1px solid #ddd;
             text-align: left;
-            padding: 8px; /* Add padding for readability */
-            white-space: nowrap; /* Prevent text wrapping */
-            overflow: hidden; /* Prevent overflow from distorting the layout */
-            text-overflow: ellipsis; /* Truncate overflowing text */
+            padding: 8px;
         }
 
         .orders-table thead, .orders-table tbody {
-            display: table-header-group; /* Let the thead stay in the flow of the table */
+            display: table-header-group;
         }
 
         .orders-table tbody {
-            max-height: 300px; /* Restrict the height of the tbody to allow scrolling */
-            overflow-y: auto; /* Enable vertical scrolling for the tbody */
+            max-height: 300px;
+            overflow-y: auto;
         }
 
         .orders-table tbody tr {
-            display: table-row; /* Ensure tbody rows remain within the table's layout */
+            display: table-row;
         }
 
         .orders-table th {
-            background-color: #007BFF; /* Ensure header cells have a clear background */
+            background-color: #007BFF;
             color: white;
-            position: sticky; /* Make the header sticky when scrolling */
+            position: sticky;
             top: 0;
-            z-index: 2; /* Ensure the header stays on top */
+            z-index: 2;
         }
 
         .table-responsive {
             width: 100%;
-            overflow-x: auto; /* Ensure responsiveness on smaller screens */
+            overflow-x: auto;
         }
 
         .waiters-table tr:hover td, .orders-table tr:hover td {
@@ -287,6 +284,18 @@
             z-index: 1000;
         }
 
+        /* Add this CSS to make the orders table scrollable after 10 rows */
+        .orders-table tbody {
+            display: block;
+            max-height: 280px; /* Assuming each row is approximately 40px in height */
+            overflow-y: auto;
+        }
+
+        .orders-table thead, .orders-table tbody tr {
+            display: table;
+            width: 100%;
+            table-layout: auto;
+        }
     </style>
 </head>
 <body>

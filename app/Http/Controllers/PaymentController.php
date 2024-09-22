@@ -42,7 +42,7 @@ class PaymentController extends Controller
                 ->join('order_details', 'orders.id', '=', 'order_details.order_id')
                 ->join('foods', 'order_details.food_id', '=', 'foods.id')
                 ->where('orders.waiter_id', $waiter->id)
-                ->whereDate('orders.created_at', Carbon::today())
+                ->whereDate('orders.created_at', Carbon::today()) // Add this line to filter by today's date
                 ->select('orders.id', 'foods.name as item', 'order_details.quantity', 'order_details.price')
                 ->get();
         }
