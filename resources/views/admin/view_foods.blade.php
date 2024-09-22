@@ -58,64 +58,55 @@
         .sidebar {
             width: 250px;
             background-color: white;
-            height: 100vh;
+            height: calc(100vh - 50px); /* Adjust for the header */
             padding: 20px;
             position: fixed;
-            top: 50px;
-            left: 0;
-            z-index: 900;
+            top: 50px; /* Adjust for the header */
             box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            overflow-y: auto; /* Allow scrolling */
         }
 
         /* Main content styles */
         .content {
-            margin-left: 270px;
+            margin-left: 270px; /* Adjust margin to accommodate the sidebar */
             padding: 20px;
-            margin-top: 70px;
-            color: #333;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
+            width: calc(100% - 270px); /* Ensure content doesn't overflow */
+            margin-top: 70px; /* Adjust margin to accommodate the header */
         }
 
         .container {
             background-color: white;
             padding: 30px;
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-            width: 48%;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
+            width: 100%;
+            border-radius: 8px; /* Rounded corners for container */
         }
 
         h2 {
             text-align: center;
-            margin-bottom: 15px;
-            font-size: 24px;
+            margin-bottom: 25px;
+            font-size: 26px;
         }
 
-        /* Table container styles */
         .table-container {
             flex-grow: 1;
             overflow-y: auto;
         }
 
         table {
-            width: 100%;
+            width: 100%; /* Make table take the full width of the container */
             border-collapse: collapse;
-            background-color: #ffffff;
+            margin-bottom: 20px;
         }
 
         th, td {
-            padding: 16px;
+            padding: 16px; /* Increase padding for bigger table cells */
             border: 1px solid #ccc;
             text-align: center;
-            color: #333;
         }
 
         th {
             background-color: #f0f0f0;
-            color: #333;
         }
 
         .btn {
@@ -123,14 +114,11 @@
             border: none;
             border-radius: 4px;
             cursor: pointer;
-            font-weight: bold;
         }
 
-        /* Button styles */
         .btn-edit {
             background-color: grey;
             color: white;
-            margin-right: 5px;
         }
 
         .btn-edit:hover {
@@ -144,18 +132,6 @@
 
         .btn-delete:hover {
             background-color: #ff1a1a;
-        }
-
-        /* Ensure form and buttons are on the same line */
-        .action-buttons {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .action-buttons form {
-            margin: 0;
-            display: inline-block;
         }
 
         /* Responsive styles */
@@ -193,6 +169,16 @@
 
             th, td {
                 padding: 10px;
+            }
+
+            /* Make table container horizontally scrollable */
+            .container {
+                overflow-x: auto;
+            }
+
+            table {
+                width: 100%;
+                min-width: 600px; /* Adjust based on your table's content */
             }
         }
     </style>

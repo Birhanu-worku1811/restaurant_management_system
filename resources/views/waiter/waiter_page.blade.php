@@ -313,14 +313,14 @@
                 padding: 5px;
                 box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
                 width: 49.5%;
-                height: 70%;
+                height: 80%;
                 display: flex;
                 flex-direction: column;
                 box-sizing: border-box;
             }
 
             .table-container{
-                margin-top: -170px;
+                margin-top: -90px;
             }
         }
 
