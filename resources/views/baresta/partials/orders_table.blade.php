@@ -3,9 +3,9 @@
     <thead>
     <tr>
         <th>REF</th>
+        <th>Waiter</th>
         <th>Items</th>
         <th>Actions</th>
-        <th>Waiter</th>
         <th>Time</th>
     </tr>
     </thead>
@@ -30,6 +30,7 @@
                 @php
                     $waiter = DB::table('employees')->where('role', 'waiter')->where('id', $order->waiter_id)->first();
                 @endphp
+                <td>{{ $waiter->username }}</td>
                 <td>
                     <table class="item-table">
                         @foreach($pendingItems as $item)
@@ -75,7 +76,6 @@
                         <button type="submit" class="btn-complete {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Completed</button>
                     </form>
                 </td>
-                <td>{{ $waiter->username }}</td>
                 <td>{{ $order->created_at->diffForHumans() }}</td>
             </tr>
         @endif
