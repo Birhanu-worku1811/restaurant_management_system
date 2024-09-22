@@ -29,17 +29,15 @@
         }
 
         .table-container {
-            width: 100%;
+            width: calc(100% - 270px); /* Adjust width to accommodate the sidebar */
             height: 90vh;
             overflow-y: auto;
             padding: 20px;
             background-color: white;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             border-radius: 10px;
-            @if(session('user_id'))
-margin-left: 135px; /* Add margin to avoid overlap with sidebar */
-            @endif
-font-size: 18px; /* Increased font size inside the table container */
+            margin-left: 270px; /* Add margin to avoid overlap with sidebar */
+            font-size: 18px; /* Increased font size inside the table container */
         }
 
         .order-table {
@@ -111,6 +109,7 @@ font-size: 18px; /* Increased font size inside the table container */
                 padding: 10px;
                 font-size: 16px; /* Adjust font size for smaller screens */
                 margin-left: 0; /* Remove left margin on smaller screens */
+                width: 100%; /* Adjust width for smaller screens */
             }
 
             .order-table, .item-table {
