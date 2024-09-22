@@ -20,7 +20,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $user = User::where('username', 'admin')->first();
-    $employee_password = $user->employee_password;
+
+    if ($user) {
+        $employee_password = $user->employee_password;
+    } else {
+        // Handle the case where the user is not found
+        $employee_password = null; // Or set a default value
+    }
+
     return view('index', compact('employee_password'));
 })->name('landing');
 
