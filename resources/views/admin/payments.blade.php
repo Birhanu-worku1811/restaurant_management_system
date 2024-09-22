@@ -311,30 +311,6 @@
                         <td>{{ $waiter->last_name }}</td>
                     </tr>
                 @endforeach
-                @foreach($waiters as $waiter)
-                    <tr data-waiter-id="{{ $waiter->id }}">
-                        <td>{{ $waiter->first_name }}</td>
-                        <td>{{ $waiter->last_name }}</td>
-                    </tr>
-                @endforeach
-                @foreach($waiters as $waiter)
-                    <tr data-waiter-id="{{ $waiter->id }}">
-                        <td>{{ $waiter->first_name }}</td>
-                        <td>{{ $waiter->last_name }}</td>
-                    </tr>
-                @endforeach
-                @foreach($waiters as $waiter)
-                    <tr data-waiter-id="{{ $waiter->id }}">
-                        <td>{{ $waiter->first_name }}</td>
-                        <td>{{ $waiter->last_name }}</td>
-                    </tr>
-                @endforeach
-                @foreach($waiters as $waiter)
-                    <tr data-waiter-id="{{ $waiter->id }}">
-                        <td>{{ $waiter->first_name }}</td>
-                        <td>{{ $waiter->last_name }}</td>
-                    </tr>
-                @endforeach
                 </tbody>
             </table>
         </div>

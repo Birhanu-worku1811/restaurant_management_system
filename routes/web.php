@@ -109,7 +109,7 @@ Route::prefix('admin')->group(function () {
     })->name('change_employee_password')->middleware(AdminMiddleware::class);
     Route::post('change_employee_password', function (Request $request) {
         $given_current_password = $request->current_password;
-        $user = User::where('username', 'admin')->first();
+        $user = User::where('role', 'admin')->first();
         $current_password = $user->employee_password;
 
         if ($current_password != $given_current_password) {
