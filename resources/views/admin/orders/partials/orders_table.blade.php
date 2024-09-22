@@ -14,9 +14,7 @@
         @php
             $pendingItems = DB::table('order_details')
                     ->join('foods', 'order_details.food_id', '=', 'foods.id')
-                    ->join('categories', 'foods.category_id', '=', 'categories.id')
                     ->where('order_details.order_id', $order->id)
-                    ->where('categories.name', 'food')
                     ->where('order_details.status', 'pending')
                     ->select('order_details.*')->get();
 

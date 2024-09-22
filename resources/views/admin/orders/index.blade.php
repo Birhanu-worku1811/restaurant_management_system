@@ -141,14 +141,14 @@
 @include('admin.utils.sidebar')
 
 <div class="table-container">
-    @include('chef.partials.orders_table')
+    @include('admin.orders.partials.orders_table')
 </div>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     function fetchOrders() {
         $.ajax({
-            url: '{{ route("chef") }}',
+            url: '{{ route("view-orders", true) }}',
             type: 'GET',
             success: function(data) {
                 // Update the table-container with the new data

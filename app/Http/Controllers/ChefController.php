@@ -16,6 +16,9 @@ class ChefController extends Controller
 
         // Check if the request is an AJAX call
         if ($request->ajax()) {
+            if ($admin){
+                return view('admin.orders.partials.orders_table', compact('recentOrders'));
+            }
             return view('chef.partials.orders_table', compact('recentOrders'))->render();
         }
 
