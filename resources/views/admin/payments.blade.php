@@ -81,17 +81,29 @@
         .orders-table {
             width: 100%;
             border-collapse: collapse;
-            table-layout: auto;
+            table-layout: fixed;
         }
 
         .orders-table th, .orders-table td {
             border: 1px solid #ddd;
             text-align: left;
             padding: 8px;
+            min-width: 100px; /* Adjust the value as needed */
+            white-space: nowrap; /* Prevent text from wrapping */
+            overflow: hidden; /* Hide overflow text */
+            /*text-overflow: ellipsis; !* Add ellipsis for overflow text *!*/
         }
 
-        .orders-table thead, .orders-table tbody {
-            display: table-header-group;
+        .orders-table .item-name {
+            white-space: nowrap; /* Prevent text from wrapping */
+            overflow: hidden; /* Hide overflow text */
+            text-overflow: ellipsis; /* Add ellipsis for overflow text */
+        }
+
+        .orders-table thead, .orders-table tbody, .orders-table tfoot {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
         }
 
         .orders-table tbody {
@@ -291,10 +303,10 @@
             overflow-y: auto;
         }
 
-        .orders-table thead, .orders-table tbody tr {
+        .orders-table thead, .orders-table tbody tr, .orders-table tfoot {
             display: table;
             width: 100%;
-            table-layout: auto;
+            table-layout: fixed;
         }
     </style>
 </head>
@@ -1025,7 +1037,7 @@
                 const row = document.createElement('tr');
                 row.innerHTML = `
                 <td>${order.id}</td>
-                <td>${order.item}</td>
+                <td class="item-name">${order.item}</td>
                 <td>${order.quantity}</td>
                 <td>${order.price}</td>
                 <td>${(order.quantity * order.price).toFixed(2)}</td>
