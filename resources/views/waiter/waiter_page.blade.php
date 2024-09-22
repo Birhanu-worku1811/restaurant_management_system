@@ -164,13 +164,18 @@
         }
 
         .add-order button {
-            background-color: #555;
+            background-color: red; /* Initially red */
             color: white;
             border: none;
             padding: 10px 20px;
             border-radius: 5px;
             cursor: pointer;
             font-size: 16px;
+        }
+
+        .add-order button.disabled {
+            background-color: grey; /* Grey after being clicked */
+            cursor: not-allowed; /* Indicate that it's disabled */
         }
 
         .table-container {
@@ -579,6 +584,10 @@
         ordersInput.value = JSON.stringify(orders);
 
         if (orders.length > 0) {
+            const addButton = category === 'food' ? document.querySelector('#food-order-form button') : document.querySelector('#drink-order-form button');
+            addButton.classList.add('disabled'); // Add disabled class to change color
+            addButton.disabled = true; // Disable the button
+
             if (category === 'food') {
                 document.getElementById('food-order-form').submit();
             } else {
