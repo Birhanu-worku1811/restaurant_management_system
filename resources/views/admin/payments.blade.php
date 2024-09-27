@@ -363,10 +363,6 @@
                 @csrf
                 <input type="hidden" id="waiterId" name="waiter_id" value="{{ old('waiter_id') }}">
                 <div class="form-group">
-                    <label for="date">Date</label>
-                    <input type="date" id="date" name="date" value="{{ old('date', now()->toDateString()) }}">
-                </div>
-                <div class="form-group">
                     <label for="cash">Cash</label>
                     <input type="text" id="cash" name="cash" value="{{ old('cash') }}">
                 </div>
@@ -406,6 +402,8 @@
         </div>
         <div class="section hidden" id="ordersSection">
             <h2>This Day Orders</h2>
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" value="{{ old('date', now()->toDateString()) }}">
             <table class="orders-table" id="ordersTable">
                 <thead>
                 <tr>
@@ -773,12 +771,28 @@
 
         const ordersSection = document.getElementById('ordersSection');
         const ordersTotalElement = document.getElementById('ordersTotal');
+        const dateInput = document.getElementById('date');
 
         const todayTotals = @json($todayTotals);
         const paymentsByWaiter = @json($paymentsByWaiter);
         const ordersByWaiter = @json($ordersByWaiter);
         const allPayments = @json($allPayments);
         const waiters = @json($waiters);
+
+        function resetDateToToday() {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+        }
+
+        function calculatePendingTotal(waiterId) {
+            const orders = ordersByWaiter[waiterId] || [];
+            return orders.reduce((total, order) => {
+                if (order.payment_status === 'pending') {
+                    return total + (order.quantity * order.price);
+                }
+                return total;
+            }, 0);
+        }
 
         waitersTable.addEventListener('click', function (event) {
             const row = event.target.closest('tr');
@@ -792,6 +806,7 @@
                 ordersSection.classList.add('hidden');
                 resetPaymentsTable();
                 toggleEditDeleteButtons(true);
+                resetDateToToday();
                 return;
             }
 
@@ -805,8 +820,8 @@
             const waiterId = row.dataset.waiterId;
             document.getElementById('waiterId').value = waiterId;
 
-            const todayTotal = parseFloat(todayTotals[waiterId]) || 0;
-            document.getElementById('todayTotal').value = ` ${todayTotal.toFixed(2)}`;
+            const pendingTotal = calculatePendingTotal(waiterId);
+            document.getElementById('todayTotal').value = `ETB ${pendingTotal.toFixed(2)}`;
 
             filterPaymentsByWaiter(waiterId);
 
@@ -833,7 +848,7 @@
 
             document.getElementById('returned').value = '';
 
-            updateRemaining(todayTotal);
+            updateRemaining(pendingTotal);
 
             const ordersTableBody = document.getElementById('ordersTable').querySelector('tbody');
             ordersTableBody.innerHTML = '';
@@ -853,9 +868,10 @@
                 ordersTableBody.appendChild(row);
             });
 
-            ordersTotalElement.textContent = ` ${ordersTotal.toFixed(2)}`;
+            ordersTotalElement.textContent = `ETB ${ordersTotal.toFixed(2)}`;
             ordersSection.classList.remove('hidden');
             toggleEditDeleteButtons(false);
+            resetDateToToday();
         });
 
         function toggleEditDeleteButtons(show) {
@@ -920,13 +936,13 @@
             });
         }
 
-        function updateRemaining(todayTotal) {
+        function updateRemaining(pendingTotal) {
             const cash = parseFloat(document.getElementById('cash').value) || 0;
             const bank = parseFloat(document.getElementById('bank').value) || 0;
             const returned = parseFloat(document.getElementById('returned').value) || 0;
             const outcome = parseFloat(document.getElementById('outcome').value) || 0;
             const totalReceived = cash + bank + returned;
-            const remaining = todayTotal - (totalReceived + outcome);
+            const remaining = pendingTotal - (totalReceived + outcome);
             document.getElementById('remaining').value = remaining.toFixed(2);
         }
     });
@@ -1194,10 +1210,8 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         const dateInput = document.getElementById('date');
-        const waiterIdInput = document.getElementById('waiterId');
         const ordersTableBody = document.getElementById('ordersTable').querySelector('tbody');
-        const ordersTotalElement = document.getElementById('ordersTotal');
-        const ordersSection = document.getElementById('ordersSection');
+        const waiterIdInput = document.getElementById('waiterId');
 
         dateInput.addEventListener('change', function () {
             const selectedDate = dateInput.value;
@@ -1212,29 +1226,27 @@
             fetch(`/get-orders-by-date?waiter_id=${waiterId}&date=${date}`)
                 .then(response => response.json())
                 .then(orders => {
-                    ordersTableBody.innerHTML = '';
+                    ordersTableBody.innerHTML = ''; // Clear previous orders
                     let ordersTotal = 0;
 
                     orders.forEach(order => {
                         const row = document.createElement('tr');
-                        const total = order.quantity * order.price;
-                        ordersTotal += total;
-
                         row.innerHTML = `
-                        <td>${order.item}</td>
+                        <td class="item-name">${order.item}</td>
                         <td>${order.quantity}</td>
-                        <td>${order.price.toFixed(2)}</td>
-                        <td>${total.toFixed(2)}</td>
+                        <td>${order.price}</td>
+                        <td>${(order.quantity * order.price).toFixed(2)}</td>
                     `;
                         ordersTableBody.appendChild(row);
+                        ordersTotal += order.quantity * order.price;
                     });
 
-                    ordersTotalElement.textContent = `ETB ${ordersTotal.toFixed(2)}`;
-                    ordersSection.classList.remove('hidden'); // Ensure the orders section is visible
+                    document.getElementById('ordersTotal').textContent = `ETB ${ordersTotal.toFixed(2)}`;
                 })
                 .catch(error => console.error('Error fetching orders:', error));
         }
     });
+
 </script>
 
 

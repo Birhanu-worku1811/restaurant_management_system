@@ -29,7 +29,6 @@ class PaymentController extends Controller
         $todayTotals = DB::table('orders')
             ->select('waiter_id', DB::raw('SUM(order_details.quantity * order_details.price) as total'))
             ->join('order_details', 'orders.id', '=', 'order_details.order_id')
-            ->whereDate('orders.created_at', $today)
             ->where('orders.payment_status', 'pending') // Filter for orders with pending payment status
             ->groupBy('waiter_id')
             ->pluck('total', 'waiter_id');
