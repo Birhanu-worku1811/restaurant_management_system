@@ -188,3 +188,6 @@ Route::get('/logout', function (){
     session()->flush();
     return redirect('/');
 })->name('logout');
+
+
+Route::get('/get-orders-by-date', [PaymentController::class, 'getOrdersByDate']);

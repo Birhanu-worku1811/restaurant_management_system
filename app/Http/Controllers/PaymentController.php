@@ -37,13 +37,14 @@ class PaymentController extends Controller
         $ordersByWaiter = [];
 
         foreach ($waiters as $waiter) {
-            // Fetch today's orders for each waiter
+            // Fetch today's orders for each waiter and group by food name
             $ordersByWaiter[$waiter->id] = DB::table('orders')
                 ->join('order_details', 'orders.id', '=', 'order_details.order_id')
                 ->join('foods', 'order_details.food_id', '=', 'foods.id')
                 ->where('orders.waiter_id', $waiter->id)
                 ->whereDate('orders.created_at', Carbon::today()) // Add this line to filter by today's date
-                ->select('orders.id', 'foods.name as item', 'order_details.quantity', 'order_details.price')
+                ->select('foods.name as item', DB::raw('SUM(order_details.quantity) as quantity'), 'order_details.price')
+                ->groupBy('foods.name', 'order_details.price')
                 ->get();
         }
 
@@ -142,6 +143,24 @@ class PaymentController extends Controller
 
         // Redirect back with success message
         return redirect()->route('view-payments')->with('success', 'Payment updated successfully.');
+    }
+
+
+    public function getOrdersByDate(Request $request)
+    {
+        $date = $request->query('date');
+        $waiterId = $request->query('waiter_id');
+
+        $orders = DB::table('orders')
+            ->join('order_details', 'orders.id', '=', 'order_details.order_id')
+            ->join('foods', 'order_details.food_id', '=', 'foods.id')
+            ->where('orders.waiter_id', $waiterId)
+            ->whereDate('orders.created_at', $date)
+            ->select('foods.name as item', DB::raw('SUM(order_details.quantity) as quantity'), 'order_details.price')
+            ->groupBy('foods.name', 'order_details.price')
+            ->get();
+
+        return response()->json($orders);
     }
 }
 

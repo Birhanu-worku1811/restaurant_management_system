@@ -405,11 +405,10 @@
             </form>
         </div>
         <div class="section hidden" id="ordersSection">
-            <h2>Today's Orders</h2>
+            <h2>This Day Orders</h2>
             <table class="orders-table" id="ordersTable">
                 <thead>
                 <tr>
-                    <th>Order ID</th>
                     <th>Item</th>
                     <th>Quantity</th>
                     <th>Price</th>
@@ -421,7 +420,7 @@
                 </tbody>
                 <tfoot>
                 <tr>
-                    <td colspan="4">Total Amount for Today ETB</td>
+                    <td colspan="4">Total Amount for this day: ETB</td>
                     <td id="ordersTotal"> </td>
                 </tfoot>
             </table>
@@ -1054,7 +1053,6 @@
             orders.forEach(order => {
                 const row = document.createElement('tr');
                 row.innerHTML = `
-                <td>${order.id}</td>
                 <td class="item-name">${order.item}</td>
                 <td>${order.quantity}</td>
                 <td>${order.price}</td>
@@ -1193,6 +1191,50 @@
         });
     });
 
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const dateInput = document.getElementById('date');
+        const waiterIdInput = document.getElementById('waiterId');
+        const ordersTableBody = document.getElementById('ordersTable').querySelector('tbody');
+        const ordersTotalElement = document.getElementById('ordersTotal');
+        const ordersSection = document.getElementById('ordersSection');
+
+        dateInput.addEventListener('change', function () {
+            const selectedDate = dateInput.value;
+            const waiterId = waiterIdInput.value;
+
+            if (waiterId) {
+                fetchOrdersByDate(waiterId, selectedDate);
+            }
+        });
+
+        function fetchOrdersByDate(waiterId, date) {
+            fetch(`/get-orders-by-date?waiter_id=${waiterId}&date=${date}`)
+                .then(response => response.json())
+                .then(orders => {
+                    ordersTableBody.innerHTML = '';
+                    let ordersTotal = 0;
+
+                    orders.forEach(order => {
+                        const row = document.createElement('tr');
+                        const total = order.quantity * order.price;
+                        ordersTotal += total;
+
+                        row.innerHTML = `
+                        <td>${order.item}</td>
+                        <td>${order.quantity}</td>
+                        <td>${order.price.toFixed(2)}</td>
+                        <td>${total.toFixed(2)}</td>
+                    `;
+                        ordersTableBody.appendChild(row);
+                    });
+
+                    ordersTotalElement.textContent = `ETB ${ordersTotal.toFixed(2)}`;
+                    ordersSection.classList.remove('hidden'); // Ensure the orders section is visible
+                })
+                .catch(error => console.error('Error fetching orders:', error));
+        }
+    });
 </script>
 
 
