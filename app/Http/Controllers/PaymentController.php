@@ -61,7 +61,6 @@ class PaymentController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'date' => 'required|date',
             'cash' => 'nullable|numeric',
             'bank' => 'nullable|numeric',
             'remaining' => 'nullable|numeric',
@@ -77,10 +76,12 @@ class PaymentController extends Controller
         $outcome = $request->outcome ?? 0;
         $waiter_id = $request->waiter_id;
 
+        $today = Carbon::now()->toDateString();
+
         Payment::create([
             'waiter_id' => $waiter_id,
             'outcome' => $outcome,
-            'date' => $payment_date,
+            'date' => $today,
             'cash' => $cash,
             'bank' => $bank,
             'returned' => $returned,
