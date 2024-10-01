@@ -12,7 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->encryptCookies(except: [
-            'logged_in',
+            'waiter_logged_in',
+            'chef_logged_in',
+            'baresta_logged_in',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
