@@ -9,6 +9,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\WaiterController;
 use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\EmployeeMiddleware;
 use App\Models\Food;
 use App\Models\Payment;
 use App\Models\User;
@@ -32,8 +33,8 @@ Route::get('/', function () {
 })->name('landing');
 
 // waiter index page
-Route::get('/waiter', [WaiterController::class, 'waiter_selector'])->name('waiter');
-Route::get('/waiter-page/{id}', [WaiterController::class, 'waiterPage'])->name('waiter-page');
+Route::get('/waiter', [WaiterController::class, 'waiter_selector'])->name('waiter')->middleware(EmployeeMiddleware::class);
+Route::get('/waiter-page/{id}', [WaiterController::class, 'waiterPage'])->name('waiter-page')->middleware(EmployeeMiddleware::class);
 
 // add orders
 Route::post('/add-orders', [OrderController::class, 'store'])->name('add-orders');
@@ -41,10 +42,10 @@ Route::post('/add-orders', [OrderController::class, 'store'])->name('add-orders'
 Route::get('/login-page', [LoginController::class, 'loginPage'])->name('login-page');
 Route::post('/login', [LoginController::class, 'login'])->name('login');
 
-Route::get('/chef', [ChefController::class, 'index'])->name('chef');
+Route::get('/chef', [ChefController::class, 'index'])->name('chef')->middleware(EmployeeMiddleware::class);
 Route::post('/update-order', [OrderController::class, 'update'])->name('update-order');
 
-Route::get('/baresta', [BarestaController::class, 'index'])->name('baresta');
+Route::get('/baresta', [BarestaController::class, 'index'])->name('baresta')->middleware(EmployeeMiddleware::class);
 
 
 Route::prefix('admin')->group(function () {
