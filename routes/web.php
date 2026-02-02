@@ -107,6 +107,7 @@ Route::prefix('admin')->group(function () {
     Route::get('/waiters', [WaiterController::class, 'index'])->name('view-waiters')->middleware(AdminMiddleware::class);
     Route::get('/edit-waiter/{id}', [WaiterController::class, 'edit'])->name('edit-waiter')->middleware(AdminMiddleware::class);
     Route::post('/update-waiter/{id}', [WaiterController::class, 'update'])->name('update-waiter')->middleware(AdminMiddleware::class);
+    Route::get('/confirm-delete-waiter/{id}', [WaiterController::class, 'confirmDestroy'])->name('confirm-delete-waiter')->middleware(AdminMiddleware::class);
     Route::post('/delete-waiter/{id}', [WaiterController::class, 'destroy'])->name('delete-waiter')->middleware(AdminMiddleware::class);
 
     // Food routes
@@ -115,8 +116,11 @@ Route::prefix('admin')->group(function () {
     Route::post('/add-food', [FoodController::class, 'store'])->name('add-food')->middleware(AdminMiddleware::class);
     Route::get('/edit-food/{id}', [FoodController::class, 'edit'])->name('edit-food')->middleware(AdminMiddleware::class);
     Route::post('/update-food/{id}', [FoodController::class, 'update'])->name('update-food')->middleware(AdminMiddleware::class);
+    Route::get('/confirm-delete-food/{id}', [FoodController::class, 'confirmDestroy'])->name('confirm-delete-food')->middleware(AdminMiddleware::class);
     Route::post('/delete-food/{id}', [FoodController::class, 'destroy'])->name('delete-food')->middleware(AdminMiddleware::class);
     Route::get('/payments', [PaymentController::class, 'index'])->name('view-payments')->middleware(AdminMiddleware::class);
+    Route::get('/edit-payment/{id}', [PaymentController::class, 'edit'])->name('edit-payment')->middleware(AdminMiddleware::class);
+    Route::get('/confirm-delete-payment/{id}', [PaymentController::class, 'confirmDestroy'])->name('confirm-delete-payment')->middleware(AdminMiddleware::class);
     Route::post('/pay', [PaymentController::class, 'store'])->name('pay')->middleware(AdminMiddleware::class);
     Route::get('/change_employee_password', function (){
         return view('admin.change_password');
@@ -143,8 +147,11 @@ Route::prefix('admin')->group(function () {
     })->name('changePassword')->middleware(AdminMiddleware::class);
 
     Route::get('/tags', [TagController::class, 'index'])->name('tags')->middleware(AdminMiddleware::class);
+    Route::get('/add-tag', [TagController::class, 'create'])->name('add-tag-form')->middleware(AdminMiddleware::class);
+    Route::get('/edit-tag/{id}', [TagController::class, 'edit'])->name('edit-tag')->middleware(AdminMiddleware::class);
     Route::post('/add-tag', [TagController::class, 'store'])->name('add-tag')->middleware(AdminMiddleware::class);
     Route::put('/update-tag/{id}', [TagController::class, 'update'])->name('update-tag')->middleware(AdminMiddleware::class);
+    Route::get('/confirm-delete-tag/{id}', [TagController::class, 'confirmDestroy'])->name('confirm-delete-tag')->middleware(AdminMiddleware::class);
     Route::delete('/delete-tag/{id}', [TagController::class, 'destroy'])->name('delete-tag')->middleware(AdminMiddleware::class);
 
     Route::post('change_admin_password', function (Request $request) {

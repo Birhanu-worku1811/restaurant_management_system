@@ -126,6 +126,15 @@ class WaiterController extends Controller
         return redirect()->route('view-waiters')->with('success', 'Waiter updated successfully.');
     }
 
+    public function confirmDestroy($id)
+    {
+        $waiter = DB::table('employees')->where('role', 'waiter')->where('id', $id)->first();
+        if (!$waiter) {
+            return redirect()->route('view-waiters')->with('error', 'Waiter not found.');
+        }
+        return view('admin.confirm_delete_waiter', ['waiter' => $waiter]);
+    }
+
     public function destroy($id)
     {
         // Attempt to delete the waiter with the given id
