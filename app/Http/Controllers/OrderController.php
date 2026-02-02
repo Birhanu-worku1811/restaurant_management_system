@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Food;
 use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -13,17 +14,14 @@ class OrderController extends Controller
         $waiter_id = $request->get('waiter_id');
         $orders = json_decode($request->input('orders'), true);
 
-        // Initialize variables to hold the total quantity and total price
         $totalItems = 0;
         $totalPrice = 0;
 
-        // Loop through each order item to calculate the total quantity and price
         foreach ($orders as $order) {
             $totalItems += $order['quantity'];
             $totalPrice += $order['price'] * $order['quantity'];
         }
 
-        // Create a new order record with the aggregated data
         $orderRecord = Order::create([
             'waiter_id' => $waiter_id,
             'time' => now(),
@@ -32,22 +30,47 @@ class OrderController extends Controller
             'status' => 'pending'
         ]);
 
-        // Store each order item in the order_details table using raw SQL
         foreach ($orders as $order) {
-            DB::insert('
-                INSERT INTO order_details (order_id, food_id, price, quantity, time, created_at, updated_at)
-                VALUES (?, ?, ?, ?, ?, NOW(), NOW())
-            ', [
-                $orderRecord->id, // order_id
-                $order['food_id'], // food_id (ensure this is passed in the request data)
-                $order['price'], // price
-                $order['quantity'], // quantity
-                now(), // time
+            $food = Food::with('category')->find($order['food_id']);
+            $categoryName = $food?->category?->name;
+            $foodType = $food->type ?? 'normal';
+
+            // Drink -> bar (pending); food normal -> kitchen (pending_kitchen); food meat -> butcher (pending_butcher)
+            if ($categoryName === 'drink') {
+                $status = 'pending';
+            } elseif ($categoryName === 'food' && $foodType === 'meat') {
+                $status = 'pending_butcher';
+            } else {
+                $status = 'pending_kitchen';
+            }
+
+            DB::table('order_details')->insert([
+                'order_id' => $orderRecord->id,
+                'food_id' => $order['food_id'],
+                'price' => $order['price'],
+                'quantity' => $order['quantity'],
+                'time' => now(),
+                'status' => $status,
+                'created_at' => now(),
+                'updated_at' => now(),
             ]);
         }
 
-        // Redirect back with a success message
         return redirect()->back()->with('success', 'Order placed successfully!');
+    }
+
+    public function butcherApprove(Request $request)
+    {
+        $item_id = $request->get('item_id');
+        $order_id = $request->get('order_id');
+
+        if ($item_id) {
+            DB::table('order_details')
+                ->where('id', $item_id)
+                ->update(['status' => 'pending_kitchen', 'updated_at' => now()]);
+        }
+
+        return redirect()->route('butcher');
     }
 
     public function update(Request $request)
@@ -57,16 +80,15 @@ class OrderController extends Controller
         $order_id = $request->get('order_id');
 
         if (!empty($item_id)) {
-            // Update the status of the individual item
             $newStatus = ($action == 'complete') ? 'completed' : 'cancelled';
             DB::table('order_details')
                 ->where('id', $item_id)
                 ->update(['status' => $newStatus]);
 
-            // Check if all items in the order are now either completed or cancelled
+            $inProgressStatuses = ['pending', 'pending_butcher', 'pending_kitchen'];
             $remainingItems = DB::table('order_details')
                 ->where('order_id', $order_id)
-                ->where('status', 'pending')
+                ->whereIn('status', $inProgressStatuses)
                 ->count();
 
             // If no pending items are left, update the order status

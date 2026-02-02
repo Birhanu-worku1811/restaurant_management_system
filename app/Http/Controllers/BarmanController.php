@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use Illuminate\Http\Request;
 
-class BarestaController extends Controller
+class BarmanController extends Controller
 {
     public function index(Request $request)
     {
@@ -14,11 +14,10 @@ class BarestaController extends Controller
             ->take(10)
             ->get();
 
-        // Check if the request is an AJAX call
         if ($request->ajax()) {
-            return view('baresta.partials.orders_table', compact('recentOrders'))->render();
+            return view('barman.partials.orders_table', compact('recentOrders'))->render();
         }
 
-        return view('baresta.index', compact('recentOrders'));
+        return view('barman.index', compact('recentOrders'));
     }
 }

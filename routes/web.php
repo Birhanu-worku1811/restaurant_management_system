@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Controllers\BarestaController;
+use App\Http\Controllers\BarmanController;
+use App\Http\Controllers\ButcherController;
 use App\Http\Controllers\ChefController;
 use App\Http\Controllers\FoodController;
 use App\Http\Controllers\LoginController;
@@ -9,7 +10,8 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\WaiterController;
 use App\Http\Middleware\AdminMiddleware;
-use App\Http\Middleware\BarestaMiddleware;
+use App\Http\Middleware\BarmanMiddleware;
+use App\Http\Middleware\ButcherMiddleware;
 use App\Http\Middleware\ChefMiddleware;
 use App\Http\Middleware\WaiterMiddleware;
 use App\Models\Food;
@@ -47,7 +49,9 @@ Route::post('/login', [LoginController::class, 'login'])->name('login');
 Route::get('/chef', [ChefController::class, 'index'])->name('chef')->middleware(ChefMiddleware::class);
 Route::post('/update-order', [OrderController::class, 'update'])->name('update-order');
 
-Route::get('/baresta', [BarestaController::class, 'index'])->name('baresta')->middleware(BarestaMiddleware::class);
+Route::get('/barman', [BarmanController::class, 'index'])->name('barman')->middleware(BarmanMiddleware::class);
+Route::get('/butcher', [ButcherController::class, 'index'])->name('butcher')->middleware(ButcherMiddleware::class);
+Route::post('/butcher-approve', [OrderController::class, 'butcherApprove'])->name('butcher-approve')->middleware(ButcherMiddleware::class);
 
 
 Route::prefix('admin')->group(function () {

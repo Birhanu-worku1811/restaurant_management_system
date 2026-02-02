@@ -15,7 +15,7 @@
             $pendingItems = DB::table('order_details')
                     ->join('foods', 'order_details.food_id', '=', 'foods.id')
                     ->where('order_details.order_id', $order->id)
-                    ->where('order_details.status', 'pending')
+                    ->whereIn('order_details.status', ['pending', 'pending_butcher', 'pending_kitchen'])
                     ->select('order_details.*')->get();
 
             // Check if the buttons should be disabled

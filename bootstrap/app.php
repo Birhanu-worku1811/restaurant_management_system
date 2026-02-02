@@ -14,7 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->encryptCookies(except: [
             'waiter_logged_in',
             'chef_logged_in',
-            'baresta_logged_in',
+            'barman_logged_in',
+            'butcher_logged_in',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

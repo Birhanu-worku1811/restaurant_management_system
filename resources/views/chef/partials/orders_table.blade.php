@@ -16,9 +16,10 @@
                     ->join('foods', 'order_details.food_id', '=', 'foods.id')
                     ->join('categories', 'foods.category_id', '=', 'categories.id')
                     ->where('order_details.order_id', $order->id)
-                    ->where('order_details.status', 'pending')
+                    ->where('order_details.status', 'pending_kitchen')
+                    ->where('categories.name', 'food')
                     ->select('order_details.*')
-                    ->where('categories.name', 'food')->get();
+                    ->get();
 
             // Check if the buttons should be disabled
             $disableButtons = 0 //isset($user);

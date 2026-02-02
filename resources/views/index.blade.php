@@ -86,20 +86,36 @@
                     <a
                         href="#"
                         class="password-protected flex items-start gap-4 rounded-lg bg-white p-6 shadow-[0px_14px_34px_0px_rgba(0,0,0,0.08)] ring-1 ring-white/[0.05] transition duration-300 hover:text-black/70 hover:ring-black/20 focus:outline-none focus-visible:ring-[#FF2D20]"
-                        data-target-url="{{route('baresta')}}"
-                        data-role="baresta"
+                        data-target-url="{{route('barman')}}"
+                        data-role="barman"
                     >
                         <div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#FF2D20]/10 sm:size-16">
                             <img src="{{asset('images/cashier_icon.png')}}" alt="">
                         </div>
 
                         <div class="pt-3 sm:pt-5">
-                            <h2 class="text-xl font-semibold text-black">BARESTA</h2>
+                            <h2 class="text-xl font-semibold text-black">BARMAN</h2>
                         </div>
 
                         <svg class="size-6 shrink-0 self-center stroke-[#FF2D20]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"/></svg>
                     </a>
 
+                    <a
+                        href="#"
+                        class="password-protected flex items-start gap-4 rounded-lg bg-white p-6 shadow-[0px_14px_34px_0px_rgba(0,0,0,0.08)] ring-1 ring-white/[0.05] transition duration-300 hover:text-black/70 hover:ring-black/20 focus:outline-none focus-visible:ring-[#FF2D20]"
+                        data-target-url="{{route('butcher')}}"
+                        data-role="butcher"
+                    >
+                        <div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#FF2D20]/10 sm:size-16">
+                            <img src="{{asset('images/kitchen_icon.png')}}" alt="">
+                        </div>
+
+                        <div class="pt-3 sm:pt-5">
+                            <h2 class="text-xl font-semibold text-black">BUTCHER</h2>
+                        </div>
+
+                        <svg class="size-6 shrink-0 self-center stroke-[#FF2D20]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"/></svg>
+                    </a>
 
                     <a
                         href="{{route('admin.index')}}"

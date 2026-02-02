@@ -34,8 +34,10 @@ class LoginController extends Controller
                 return redirect()->route('admin.index');
             } elseif ($query->role == 'waiter'){
                 return redirect()->route('waiter');
-            } elseif ($query->role == 'baresta'){
-                return redirect()->route('baresta');
+            } elseif ($query->role == 'barman'){
+                return redirect()->route('barman');
+            } elseif ($query->role == 'butcher'){
+                return redirect()->route('butcher');
             }else {
                 return redirect()->route('chef');
             }
