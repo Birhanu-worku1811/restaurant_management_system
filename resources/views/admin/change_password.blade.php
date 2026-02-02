@@ -3,137 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Change Password</title>
+    <title>Employees password — {{ config('app.name', 'Restaurant') }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ asset('css/theme.css') }}" rel="stylesheet">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f0f0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-image: url("{{ asset('images/landing_background.png') }}");
-        }
-
-        .container {
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-            width: 300px;
-            margin-bottom: 20px; /* Add space between the two containers */
-        }
-
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #333;
-        }
-
-        .input-group {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
-            color: #555;
-        }
-
-        input[type="password"] {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-
-        .error-message {
-            color: red;
-            font-size: 12px;
-            margin-top: 5px;
-        }
-
-        .alert {
-            padding: 10px;
-            margin-bottom: 15px;
-            border-radius: 5px;
-            color: white;
-            text-align: center;
-        }
-
-        .alert-success {
-            background-color: #28a745;
-        }
-
-        .alert-error {
-            background-color: red;
-        }
-
-        button {
-            width: 100%;
-            padding: 10px;
-            background-color: #28a745;
-            border: none;
-            border-radius: 5px;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-        }
-
-        button:hover {
-            background-color: #218838;
-        }
+        body { background: var(--bg-page); }
+        .admin-main { margin-left: 260px; margin-top: 56px; padding: 1.5rem 2rem 2rem; }
+        .form-card { max-width: 400px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); }
+        .form-card h2 { margin: 0 0 1.5rem; font-size: 1.25rem; color: var(--text); }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; font-size: 0.9rem; font-weight: 500; color: var(--text-muted); margin-bottom: 0.4rem; }
+        .form-card .error { color: var(--danger); font-size: 0.85rem; margin-top: 0.35rem; }
+        .form-card .alert { padding: 0.75rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1rem; font-size: 0.9rem; }
+        .alert-success { background: rgba(22, 163, 74, 0.2); color: #86efac; }
+        .alert-error { background: rgba(220, 38, 38, 0.2); color: #fca5a5; }
+        .form-card button[type="submit"] { width: 100%; padding: 0.85rem; margin-top: 0.5rem; }
+        @media (max-width: 768px) { .admin-main { margin-left: 0; } }
     </style>
 </head>
 <body>
+@include('admin.utils.header')
 @include('admin.utils.sidebar')
-<div class="container">
-    <h2>Change User Password</h2>
 
-    <!-- Display success message -->
-    @if(session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    <!-- Display errors -->
-    @if(session('error'))
-        <div class="alert alert-error">
-            {{ session('error') }}
-        </div>
-    @endif
-
-    <form action="{{ route('changePassword') }}" method="POST">
-        @csrf
-        <div class="input-group">
-            <label for="current-password">Current Password</label>
-            <input type="password" id="current-password" name="current_password" required>
-            @error('current_password')
-            <div class="error-message">{{ $message }}</div>
-            @enderror
-        </div>
-        <div class="input-group">
-            <label for="new-password">New Password</label>
-            <input type="password" id="new-password" name="new_password" required>
-            @error('new_password')
-            <div class="error-message">{{ $message }}</div>
-            @enderror
-        </div>
-        <div class="input-group">
-            <label for="new-password-confirmation">Confirm New Password</label>
-            <input type="password" id="new-password-confirmation" name="new_password_confirmation" required>
-            @error('new_password_confirmation')
-            <div class="error-message">{{ $message }}</div>
-            @enderror
-        </div>
-        <button type="submit">Update Password</button>
-    </form>
+<div class="admin-main">
+    <div class="form-card">
+        <h2>Change employees password</h2>
+        @if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
+        @if(session('error'))<div class="alert alert-error">{{ session('error') }}</div>@endif
+        <form action="{{ route('changePassword') }}" method="POST">
+            @csrf
+            <div class="form-group">
+                <label for="current_password">Current password</label>
+                <input type="password" id="current_password" name="current_password" class="input-theme" required>
+                @error('current_password')<div class="error">{{ $message }}</div>@enderror
+            </div>
+            <div class="form-group">
+                <label for="new_password">New password</label>
+                <input type="password" id="new_password" name="new_password" class="input-theme" required>
+                @error('new_password')<div class="error">{{ $message }}</div>@enderror
+            </div>
+            <div class="form-group">
+                <label for="new_password_confirmation">Confirm new password</label>
+                <input type="password" id="new_password_confirmation" name="new_password_confirmation" class="input-theme" required>
+                @error('new_password_confirmation')<div class="error">{{ $message }}</div>@enderror
+            </div>
+            <button type="submit" class="btn-theme btn-primary">Update password</button>
+        </form>
+    </div>
 </div>
 </body>
 </html>
