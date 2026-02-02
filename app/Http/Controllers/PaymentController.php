@@ -103,13 +103,23 @@ class PaymentController extends Controller
         return response()->json($filteredPayments);
     }
 
+    public function edit($id)
+    {
+        $payment = Payment::findOrFail($id);
+        return view('admin.edit_payment', compact('payment'));
+    }
+
+    public function confirmDestroy($id)
+    {
+        $payment = Payment::findOrFail($id);
+        return view('admin.confirm_delete_payment', compact('payment'));
+    }
+
     public function destroy($id)
     {
-        // Validate if the payment exists
         $payment = Payment::findOrFail($id);
         $payment->delete();
-
-        return response()->json(['success' => 'Payment deleted successfully.']);
+        return redirect()->route('view-payments')->with('success', 'Payment deleted successfully.');
     }
 
     public function update(Request $request, $id)
