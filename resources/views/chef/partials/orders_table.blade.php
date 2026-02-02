@@ -1,8 +1,8 @@
 @php use App\Models\Food; @endphp
-<table class="order-table">
+<table class="table-theme">
     <thead>
     <tr>
-        <th>REF</th>
+        <th>Ref</th>
         <th>Waiter</th>
         <th>Items</th>
         <th>Actions</th>
@@ -13,70 +13,68 @@
     @foreach($recentOrders as $order)
         @php
             $pendingItems = DB::table('order_details')
-                    ->join('foods', 'order_details.food_id', '=', 'foods.id')
-                    ->join('categories', 'foods.category_id', '=', 'categories.id')
-                    ->where('order_details.order_id', $order->id)
-                    ->where('order_details.status', 'pending_kitchen')
-                    ->where('categories.name', 'food')
-                    ->select('order_details.*')
-                    ->get();
-
-            // Check if the buttons should be disabled
-            $disableButtons = 0 //isset($user);
+                ->join('foods', 'order_details.food_id', '=', 'foods.id')
+                ->join('categories', 'foods.category_id', '=', 'categories.id')
+                ->where('order_details.order_id', $order->id)
+                ->where('order_details.status', 'pending_kitchen')
+                ->where('categories.name', 'food')
+                ->select('order_details.*')
+                ->get();
+            $disableButtons = 0;
         @endphp
         @if($pendingItems->isNotEmpty())
             <tr>
                 <td>{{ $order->id }}</td>
-                @php
-                    $waiter = DB::table('employees')->where('role', 'waiter')->where('id', $order->waiter_id)->first();
-                @endphp
-                <td>{{ $waiter->username }}</td>
+                @php $waiter = DB::table('employees')->where('role', 'waiter')->where('id', $order->waiter_id)->first(); @endphp
+                <td>{{ $waiter->username ?? '—' }}</td>
                 <td>
                     <table class="item-table">
                         @foreach($pendingItems as $item)
-                            @php
-                                $food = Food::find($item->food_id);
-                            @endphp
-                            <tr class="item-row">
-                                <td>{{ $food->name }}</td>
-                                <td>{{ $item->quantity }}</td>
+                            @php $food = Food::find($item->food_id); @endphp
+                            <tr>
+                                <td>{{ $food->name ?? '—' }}</td>
+                                <td>× {{ $item->quantity }}</td>
                                 <td>
-                                    <form class="action-form" action="{{ route('update-order') }}" method="POST">
-                                        @csrf
-                                        <input type="hidden" name="order_id" value="{{ $order->id }}">
-                                        <input type="hidden" name="item_id" value="{{ $item->id }}">
-                                        <input type="hidden" name="action" value="cancel">
-                                        <button type="submit" class="btn-cancel {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Cancel</button>
-                                    </form>
-                                    <form class="action-form" action="{{ route('update-order') }}" method="POST">
-                                        @csrf
-                                        <input type="hidden" name="order_id" value="{{ $order->id }}">
-                                        <input type="hidden" name="item_id" value="{{ $item->id }}">
-                                        <input type="hidden" name="action" value="complete">
-                                        <button type="submit" class="btn-complete {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Completed</button>
-                                    </form>
+                                    <div class="order-actions">
+                                        <form action="{{ route('update-order') }}" method="POST" style="display:inline;">
+                                            @csrf
+                                            <input type="hidden" name="order_id" value="{{ $order->id }}">
+                                            <input type="hidden" name="item_id" value="{{ $item->id }}">
+                                            <input type="hidden" name="action" value="cancel">
+                                            <button type="submit" class="btn-theme btn-danger" {{ $disableButtons ? 'disabled' : '' }}>Cancel</button>
+                                        </form>
+                                        <form action="{{ route('update-order') }}" method="POST" style="display:inline;">
+                                            @csrf
+                                            <input type="hidden" name="order_id" value="{{ $order->id }}">
+                                            <input type="hidden" name="item_id" value="{{ $item->id }}">
+                                            <input type="hidden" name="action" value="complete">
+                                            <button type="submit" class="btn-theme btn-success" {{ $disableButtons ? 'disabled' : '' }}>Done</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @endforeach
                     </table>
                 </td>
                 <td>
-                    <form class="action-form" action="{{ route('update-order') }}" method="POST">
-                        @csrf
-                        <input type="hidden" name="order_id" value="{{ $order->id }}">
-                        <input type="hidden" name="item_id" value="">
-                        <input type="hidden" name="action" value="cancel">
-                        <button type="submit" class="btn-cancel {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Cancel</button>
-                    </form>
-                    <form class="action-form" action="{{ route('update-order') }}" method="POST">
-                        @csrf
-                        <input type="hidden" name="order_id" value="{{ $order->id }}">
-                        <input type="hidden" name="item_id" value="">
-                        <input type="hidden" name="action" value="complete">
-                        <button type="submit" class="btn-complete {{ $disableButtons ? 'btn-disabled' : '' }}" {{ $disableButtons ? 'disabled' : '' }}>Completed</button>
-                    </form>
+                    <div class="order-actions">
+                        <form action="{{ route('update-order') }}" method="POST" style="display:inline;">
+                            @csrf
+                            <input type="hidden" name="order_id" value="{{ $order->id }}">
+                            <input type="hidden" name="item_id" value="">
+                            <input type="hidden" name="action" value="cancel">
+                            <button type="submit" class="btn-theme btn-danger" {{ $disableButtons ? 'disabled' : '' }}>Cancel order</button>
+                        </form>
+                        <form action="{{ route('update-order') }}" method="POST" style="display:inline;">
+                            @csrf
+                            <input type="hidden" name="order_id" value="{{ $order->id }}">
+                            <input type="hidden" name="item_id" value="">
+                            <input type="hidden" name="action" value="complete">
+                            <button type="submit" class="btn-theme btn-success" {{ $disableButtons ? 'disabled' : '' }}>Complete order</button>
+                        </form>
+                    </div>
                 </td>
-                <td>{{ $order->created_at->diffForHumans() }}</td>
+                <td style="color: var(--text-muted); font-size: 0.9rem;">{{ $order->created_at->diffForHumans() }}</td>
             </tr>
         @endif
     @endforeach
