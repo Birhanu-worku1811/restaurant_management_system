@@ -107,6 +107,18 @@ class FoodController extends Controller
     }
 
     /**
+     * Show confirmation page before deleting.
+     */
+    public function confirmDestroy($id)
+    {
+        $food = Food::with('category')->find($id);
+        if (!$food) {
+            return redirect()->route('view-foods')->with('error', 'Food not found.');
+        }
+        return view('admin.confirm_delete_food', ['food' => $food]);
+    }
+
+    /**
      * Remove the specified resource from storage.
      */
     public function destroy($id)
