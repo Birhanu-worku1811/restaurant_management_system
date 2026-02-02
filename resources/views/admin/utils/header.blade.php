@@ -1,79 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Header Design</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        .header {
-            height: 50px;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            padding: 0 20px;
-            border-bottom: 1px solid #333;
-            /*background-color: #0d1117;*/
-        }
-
-        .header .language-switch {
-            margin-right: 20px;
-            color: white;
-        }
-
-        .header .language-switch span {
-            cursor: pointer;
-            margin-left: 10px;
-        }
-
-        .header .user-info {
-            display: flex;
-            align-items: center;
-            color: white;
-            position: relative;
-        }
-
-        .header .user-info img {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        .header .user-info .dropdown-menu {
-            right: 0;
-            left: auto;
-            background-color: #333;
-        }
-
-        .header .user-info .dropdown-item {
-            color: white;
-        }
-
-        .header .user-info .dropdown-item:hover {
-            background-color: #444;
-        }
-    </style>
-</head>
-<body>
-<div class="header">
-    <a href="{{route('landing')}}">Home</a>
-    <div class="language-switch">
-        <span>English</span>
-        <span>|</span>
-        <span>Amharic</span>
-    </div>
+<style>
+    .admin-header {
+        height: 56px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0 1.5rem;
+        position: fixed;
+        top: 0;
+        left: 260px;
+        right: 0;
+        z-index: 800;
+    }
+    .admin-header a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; margin-right: 1rem; }
+    .admin-header a:hover { color: var(--accent); }
+    .admin-header .user-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        position: relative;
+    }
+    .admin-header .user-wrap img { width: 32px; height: 32px; border-radius: 50%; }
+    .admin-header .user-wrap span { font-weight: 500; font-size: 0.9rem; }
+    .admin-header .user-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        margin-top: 0.5rem;
+        background: var(--surface-elevated);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        min-width: 140px;
+        box-shadow: var(--shadow);
+        display: none;
+    }
+    .admin-header .user-menu.show { display: block; }
+    .admin-header .user-menu a {
+        display: block;
+        padding: 0.6rem 1rem;
+        margin: 0;
+        color: var(--text);
+        border-radius: 0;
+    }
+    .admin-header .user-menu a:hover { background: var(--surface-hover); color: var(--accent); }
+    @media (max-width: 768px) { .admin-header { left: 0; } }
+</style>
+<div class="admin-header">
+    <a href="{{ route('landing') }}">Home</a>
     @if(session('user_id'))
-        <div class="user-info dropdown">
-            <img src="{{ asset('images/admin_icon.png') }}" alt="User Avatar" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+        <div class="user-wrap">
+            <img src="{{ asset('images/admin_icon.png') }}" alt="">
             <span>Admin</span>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
-                <li><a class="dropdown-item" href="{{ route('logout') }}">Logout</a></li>
-            </ul>
+            <button type="button" class="btn-theme btn-ghost" style="padding: 0.35rem 0.5rem; font-size: 0.8rem;" id="userMenuBtn">▼</button>
+            <div class="user-menu" id="userMenu">
+                <a href="{{ route('logout') }}">Logout</a>
+            </div>
         </div>
     @endif
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+<script>
+(function() {
+    var btn = document.getElementById('userMenuBtn');
+    var menu = document.getElementById('userMenu');
+    if (btn && menu) {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            menu.classList.toggle('show');
+        });
+        document.addEventListener('click', function() { menu.classList.remove('show'); });
+    }
+})();
+</script>
