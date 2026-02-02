@@ -1,6 +1,6 @@
 # Restaurant Management System
 
-Laravel-based restaurant management app with roles for Admin, Waiter, Chef, and Baresta. Handles orders, payments, food/drink catalog, and employee management.
+Laravel-based restaurant management app with roles for Admin, Waiter, Chef, Barman, and Butcher. Handles orders, payments, food/drink catalog, and employee management. Food can be **normal** (goes to kitchen) or **meat** (goes to butcher, then kitchen after approval).
 
 ## Tech stack
 
@@ -47,17 +47,18 @@ Open **http://127.0.0.1:8000** (or the URL shown). For frontend assets, ensure `
 | Purpose | Username | Password |
 |--------|----------|----------|
 | Admin login (login page) | `admin` | `2016@2024Res` |
-| Landing page modal (WAITER / KITCHEN / BARESTA links) | — | `123456` |
+| Landing page modal (WAITER / KITCHEN / BARMAN / BUTCHER) | — | `123456` |
 
-Admin is created by `php artisan db:seed`. Employee (waiter/baresta/chef) accounts are in the `employees` table; set their `password` in DB or via admin UI if you add that flow.
+Admin is created by `php artisan db:seed`. Employee (waiter/barman/chef/butcher) accounts are in the `employees` table; set their `password` in DB or via admin UI if you add that flow.
 
 ## Roles and entry points
 
-- **Landing (`/`):** Choose WAITER, KITCHEN, BARESTA (modal password `123456`) or ADMIN (goes to login).
-- **Admin:** `/login-page` → login as `admin` → dashboard at `/admin` (foods, waiters, orders, payments, tags, change employee password).
-- **Waiter:** After modal, select waiter → waiter page (orders, food/drink).
-- **Chef (Kitchen):** After modal → kitchen orders view.
-- **Baresta:** After modal → bar orders view.
+- **Landing (`/`):** Choose WAITER, KITCHEN, BARMAN, BUTCHER (modal password `123456`) or ADMIN (goes to login).
+- **Admin:** `/login-page` → login as `admin` → dashboard at `/admin` (foods, waiters, orders, payments, tags, change employee password). When adding/editing food, set **Food type** to Normal (→ kitchen) or Meat (→ butcher then kitchen).
+- **Waiter:** After modal, select waiter → waiter page (orders, food/drink). Normal food goes to kitchen; meat goes to butcher.
+- **Chef (Kitchen):** After modal → kitchen orders (normal food + meat after butcher approval).
+- **Barman:** After modal → bar/drink orders view.
+- **Butcher:** After modal → meat orders; approve each item to send it to kitchen.
 
 ## PHP 8.5 note
 

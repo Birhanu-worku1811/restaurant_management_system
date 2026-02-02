@@ -217,15 +217,26 @@
             <label for="category">Category</label>
             <select id="category" name="category" required>
                 <option value="">Select Category</option>
-                @foreach($categories as $category)
-                    <option value="{{ $category->id }}" {{ $food->category_id == $category->id ? 'selected' : '' }}>
-                        {{ $category->name }}
+                @foreach($categories as $cat)
+                    <option value="{{ $cat->id }}" data-name="{{ $cat->name }}" {{ $food->category_id == $cat->id ? 'selected' : '' }}>
+                        {{ $cat->name }}
                     </option>
                 @endforeach
             </select>
             @if ($errors->has('category'))
                 <div class="error">{{ $errors->first('category') }}</div>
             @endif
+
+            <div id="food-type-row">
+                <label for="type">Food type</label>
+                <select id="type" name="type">
+                    <option value="normal" {{ ($food->type ?? 'normal') === 'normal' ? 'selected' : '' }}>Normal</option>
+                    <option value="meat" {{ ($food->type ?? '') === 'meat' ? 'selected' : '' }}>Meat</option>
+                </select>
+                @if ($errors->has('type'))
+                    <div class="error">{{ $errors->first('type') }}</div>
+                @endif
+            </div>
 
             <!-- Tags Field -->
             <label for="tags">Tags</label>
@@ -252,6 +263,21 @@
         </form>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var categorySelect = document.getElementById('category');
+    var foodTypeRow = document.getElementById('food-type-row');
+    function toggleFoodType() {
+        var opt = categorySelect.options[categorySelect.selectedIndex];
+        var isDrink = opt && opt.getAttribute('data-name') === 'drink';
+        foodTypeRow.style.display = isDrink ? 'none' : '';
+        if (isDrink) document.getElementById('type').value = 'normal';
+    }
+    categorySelect.addEventListener('change', toggleFoodType);
+    toggleFoodType();
+});
+</script>
 
 </body>
 </html>

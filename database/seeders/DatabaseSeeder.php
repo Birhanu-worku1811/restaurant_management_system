@@ -13,6 +13,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Categories (required for add-food dropdown)
+        if (DB::table('categories')->doesntExist() || DB::table('categories')->count() === 0) {
+            DB::table('categories')->insert([
+                ['name' => 'food', 'created_at' => now(), 'updated_at' => now()],
+                ['name' => 'drink', 'created_at' => now(), 'updated_at' => now()],
+            ]);
+        }
+
         // Admin user (login uses plain password comparison)
         if (DB::table('users')->where('username', 'admin')->doesntExist()) {
             DB::table('users')->insert([

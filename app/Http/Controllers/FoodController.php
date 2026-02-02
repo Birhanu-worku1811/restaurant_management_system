@@ -41,6 +41,7 @@ class FoodController extends Controller
         $code = $request->code;
         $price = $request->price;
         $category_id = $request->category;
+        $type = $request->get('type', 'normal');
         $tags = $request->tags;
 
         $food = Food::create([
@@ -48,6 +49,7 @@ class FoodController extends Controller
             'code' => $code,
             'price' => $price,
             'category_id' => $category_id,
+            'type' => $type,
         ]);
 
         $food->tags()->sync($tags); // Attach tags to the food item
@@ -87,6 +89,7 @@ class FoodController extends Controller
         $code = $request->code;
         $price = $request->price;
         $category_id = $request->category;
+        $type = $request->get('type', 'normal');
         $tags = $request->tags;
 
         $food = Food::find($id);
@@ -95,6 +98,7 @@ class FoodController extends Controller
             'code' => $code,
             'price' => $price,
             'category_id' => $category_id,
+            'type' => $type,
         ]);
 
         $food->tags()->sync($tags);

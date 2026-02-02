@@ -9,7 +9,7 @@ class Food extends Model
 {
     use HasFactory;
     protected $table = 'foods';
-    protected $fillable = ['name', 'code', 'category_id', 'price', 'tags'];
+    protected $fillable = ['name', 'code', 'category_id', 'type', 'price', 'tags'];
 
     public function category()
     {

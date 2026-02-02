@@ -226,15 +226,27 @@
             <label for="category">Category</label>
             <select id="category" name="category" required>
                 <option value="">Select Category</option>
-                @foreach($categories as $category)
-                    <option value="{{ $category->id }}" {{ old('category') == $category->id ? 'selected' : '' }}>
-                        {{ $category->name }}
+                @foreach($categories as $cat)
+                    <option value="{{ $cat->id }}" data-name="{{ $cat->name }}" {{ old('category') == $cat->id ? 'selected' : '' }}>
+                        {{ $cat->name }}
                     </option>
                 @endforeach
             </select>
             @if ($errors->has('category'))
                 <div class="error">{{ $errors->first('category') }}</div>
             @endif
+
+            <!-- Food Type (normal = goes to kitchen, meat = goes to butcher then kitchen) - hidden when category is drink -->
+            <div id="food-type-row">
+                <label for="type">Food type</label>
+                <select id="type" name="type">
+                    <option value="normal" {{ old('type', 'normal') === 'normal' ? 'selected' : '' }}>Normal</option>
+                    <option value="meat" {{ old('type') === 'meat' ? 'selected' : '' }}>Meat</option>
+                </select>
+                @if ($errors->has('type'))
+                    <div class="error">{{ $errors->first('type') }}</div>
+                @endif
+            </div>
 
             <!-- Tags Field -->
             <label for="tags">Tags</label>
@@ -261,6 +273,21 @@
         </form>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var categorySelect = document.getElementById('category');
+    var foodTypeRow = document.getElementById('food-type-row');
+    function toggleFoodType() {
+        var opt = categorySelect.options[categorySelect.selectedIndex];
+        var isDrink = opt && opt.getAttribute('data-name') === 'drink';
+        foodTypeRow.style.display = isDrink ? 'none' : '';
+        if (isDrink) document.getElementById('type').value = 'normal';
+    }
+    categorySelect.addEventListener('change', toggleFoodType);
+    toggleFoodType();
+});
+</script>
 
 </body>
 </html>
