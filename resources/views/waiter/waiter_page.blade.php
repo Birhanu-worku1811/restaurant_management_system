@@ -173,10 +173,11 @@
         @foreach($recentOrders as $order)
             @php
                 $order_details = DB::table('order_details')->where('order_id', $order->id)->get();
-                $allPending = $order_details->every(fn($d) => $d->status == 'pending');
+                $inProgressStatuses = ['pending', 'pending_kitchen', 'pending_butcher'];
+                $allInProgress = $order_details->every(fn($d) => in_array($d->status, $inProgressStatuses));
                 $totalPrice = $order_details->sum(fn($d) => $d->quantity * Food::find($d->food_id)->price);
             @endphp
-            @if($allPending)
+            @if($allInProgress)
                 <tr>
                     <td>{{ $order->id }}</td>
                     <td>{{ $order->created_at->diffForHumans() }}</td>
