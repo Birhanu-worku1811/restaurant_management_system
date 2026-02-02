@@ -1,123 +1,56 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Tags Management</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Custom CSS -->
+    <title>Tags — {{ config('app.name', 'Restaurant') }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="{{ asset('css/theme.css') }}" rel="stylesheet">
     <style>
-        body {
-            background-image: url("{{asset('images/landing_background.png')}}");
-            font-family: 'Arial', sans-serif;
-        }
-
-        .container {
-            margin-top: 50px;
-            margin-left: 250px; /* Adjust this value to match the width of your sidebar */
-            padding-right: 20px;
-        }
-
-        /* Adjust layout for smaller screens */
-        @media (max-width: 768px) {
-            .container {
-                margin-left: 0;
-                padding-left: 15px;
-                padding-right: 15px;
-            }
-        }
-
-        h2 {
-            font-size: 2rem;
-            color: #343a40;
-            margin-bottom: 20px;
-        }
-
-        .table {
-            background-color: #ffffff;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-            border-radius: 10px;
-        }
-
-        .table th {
-            background-color: #007bff;
-            color: #fff;
-            text-align: center;
-            font-weight: bold;
-        }
-
-        .table td {
-            text-align: center;
-            vertical-align: middle;
-        }
-
-        .table-responsive {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .btn-warning {
-            background-color: #ffc107;
-            border-color: #ffc107;
-        }
-
-        .btn-danger {
-            background-color: #dc3545;
-            border-color: #dc3545;
-        }
-
-        .btn-warning:hover, .btn-danger:hover {
-            opacity: 0.8;
-        }
-
-        .modal-header {
-            background-color: #007bff;
-            color: #fff;
-        }
-
-        .modal-footer .btn-secondary {
-            background-color: #6c757d;
-        }
-
-        .modal-footer .btn-danger {
-            background-color: #dc3545;
-        }
-
-        .modal-footer .btn-danger:hover, .modal-footer .btn-secondary:hover {
-            opacity: 0.8;
-        }
+        body { background: var(--bg-page); }
+        .admin-main { margin-left: 260px; margin-top: 56px; padding: 1.5rem 2rem 2rem; }
+        .admin-main h1 { margin: 0 0 1.25rem; font-size: 1.35rem; color: var(--text); }
+        .content-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); overflow-x: auto; }
+        .content-card h2 { margin: 0 0 1rem; font-size: 1.1rem; color: var(--text-muted); }
+        .content-card .table-theme { margin: 0; }
+        .content-card .table-theme th, .content-card .table-theme td { padding: 0.75rem 1rem; }
+        .content-card .table-theme th:last-child, .content-card .table-theme td:last-child { text-align: center; }
+        .action-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+        .action-buttons .btn-theme { padding: 0.4rem 0.75rem; font-size: 0.85rem; }
+        .toolbar { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .alert-success { color: var(--success); margin-bottom: 1rem; }
+        .alert-danger { color: var(--danger); margin-bottom: 1rem; }
+        .alert-danger ul { margin: 0; padding-left: 1.25rem; }
+        @media (max-width: 768px) { .admin-main { margin-left: 0; } }
     </style>
 </head>
 <body>
+@include('admin.utils.header')
 @include('admin.utils.sidebar')
-<div class="container">
-    <h2 style="color: white">Tags</h2>
 
-    <!-- Success Message -->
-    @if (session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
+<div class="admin-main">
+    <h1>Tags</h1>
+    <div class="content-card">
+        @if (session('success'))
+            <div class="alert-success">{{ session('success') }}</div>
+        @endif
+        @if ($errors->any())
+            <div class="alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <div class="toolbar">
+            <a href="{{ route('add-tag-form') }}" class="btn-theme btn-primary">Add tag</a>
         </div>
-    @endif
 
-    <!-- Error Messages -->
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#addTagModal">Add Tag</button>
-
-    <!-- Responsive Table Wrapper -->
-    <div class="table-responsive">
-        <table class="table table-bordered">
+        <h2>Tag list</h2>
+        <table class="table-theme">
             <thead>
             <tr>
                 <th>ID</th>
@@ -131,8 +64,10 @@
                     <td>{{ $tag->id }}</td>
                     <td>{{ $tag->name }}</td>
                     <td>
-                        <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editTagModal" data-tag-id="{{ $tag->id }}" data-tag-name="{{ $tag->name }}">Edit</button>
-                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-tag-id="{{ $tag->id }}">Delete</button>
+                        <div class="action-buttons">
+                            <a href="{{ route('edit-tag', $tag->id) }}" class="btn-theme btn-ghost">Edit</a>
+                            <a href="{{ route('confirm-delete-tag', $tag->id) }}" class="btn-theme btn-danger">Delete</a>
+                        </div>
                     </td>
                 </tr>
             @endforeach
@@ -140,105 +75,5 @@
         </table>
     </div>
 </div>
-
-<!-- Add Tag Modal -->
-<div class="modal fade" id="addTagModal" tabindex="-1" aria-labelledby="addTagModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="addTagModalLabel">Add New Tag</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <form action="{{ route('add-tag') }}" method="POST">
-                    @csrf
-                    <div class="mb-3">
-                        <label for="tagName" class="form-label">Tag Name</label>
-                        <input type="text" class="form-control" id="tagName" name="name" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Add Tag</button>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Edit Tag Modal -->
-<div class="modal fade" id="editTagModal" tabindex="-1" aria-labelledby="editTagModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="editTagModalLabel">Edit Tag</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <form id="editForm" action="" method="POST">
-                    @csrf
-                    @method('PUT')
-                    <div class="mb-3">
-                        <label for="editTagName" class="form-label">Tag Name</label>
-                        <input type="text" class="form-control" id="editTagName" name="name" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Save Changes</button>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Delete Confirmation Modal -->
-<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="confirmDeleteModalLabel">Confirm Delete</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                Are you sure you want to delete this tag?
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <form id="deleteForm" method="POST">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-danger">DELETE</button>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Bootstrap JS and Popper.js -->
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Handle Delete Modal
-        const confirmDeleteModal = document.getElementById('confirmDeleteModal');
-        confirmDeleteModal.addEventListener('show.bs.modal', function (event) {
-            const button = event.relatedTarget;
-            const tagId = button.getAttribute('data-tag-id');
-            const deleteForm = document.getElementById('deleteForm');
-            // Set the form action to the correct route with the tag ID
-            deleteForm.setAttribute('action', `{{ route('delete-tag', '') }}/${tagId}`);
-        });
-
-        // Handle Edit Modal
-        const editTagModal = document.getElementById('editTagModal');
-        editTagModal.addEventListener('show.bs.modal', function (event) {
-            const button = event.relatedTarget;
-            const tagId = button.getAttribute('data-tag-id');
-            const tagName = button.getAttribute('data-tag-name');
-            const editForm = document.getElementById('editForm');
-            const editTagNameInput = document.getElementById('editTagName');
-
-            // Set the form action to the correct route with the tag ID
-            editForm.setAttribute('action', `{{ route('update-tag', '') }}/${tagId}`);
-            // Set the input value to the current tag name
-            editTagNameInput.value = tagName;
-        });
-    });
-</script>
 </body>
 </html>

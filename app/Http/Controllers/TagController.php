@@ -21,7 +21,7 @@ class TagController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.add_tag');
     }
 
     /**
@@ -54,9 +54,10 @@ class TagController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Tag $tag)
+    public function edit($id)
     {
-        //
+        $tag = Tag::findOrFail($id);
+        return view('admin.edit_tag', compact('tag'));
     }
 
     /**
@@ -75,6 +76,15 @@ class TagController extends Controller
 
         // Redirect back to the tags index page with a success message
         return redirect()->route('tags')->with('success', 'Tag updated successfully.');
+    }
+
+    /**
+     * Show confirmation page before deleting a tag.
+     */
+    public function confirmDestroy($id)
+    {
+        $tag = Tag::findOrFail($id);
+        return view('admin.confirm_delete_tag', compact('tag'));
     }
 
     /**
